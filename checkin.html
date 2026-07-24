@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Event Check-in</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      background: #f5f0ed;
+    }
+    body.dark-mode { background: #1a1e2a; }
+    .phone {
+      width: 390px; max-width: 100%; height: 844px; max-height: 95vh;
+      border-radius: 44px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.08);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 20px 0px;
+    }
+    .phone.dark-phone {
+      background: rgba(20, 24, 38, 0.85);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 0 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 12px;
+    }
+    .top-bar .back {
+      width: 38px; height: 38px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.3);
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 18px;
+      color: #4a3a32;
+    }
+    .phone.dark-phone .top-bar .back {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.06);
+      color: #b0b8c8;
+    }
+    .top-bar .title { font-size: 18px; font-weight: 700; color: #2d1f1a; flex: 1; }
+    .phone.dark-phone .top-bar .title { color: #f0f4fa; }
+
+    .scroll-content {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .scroll-content::-webkit-scrollbar { width: 3px; }
+    .scroll-content::-webkit-scrollbar-thumb { background: rgba(232,80,120,0.3); border-radius: 10px; }
+
+    .qr-container {
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .phone.dark-phone .qr-container {
+      background: rgba(30,35,50,0.4);
+      border-color: rgba(255,255,255,0.05);
+    }
+    .qr-placeholder {
+      width: 180px; height: 180px;
+      margin: 0 auto 12px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      color: #2d1f1a;
+    }
+    .phone.dark-phone .qr-placeholder { background: rgba(255,255,255,0.05); color: #f0f4fa; }
+    .qr-container h3 { font-size: 16px; color: #2d1f1a; }
+    .phone.dark-phone .qr-container h3 { color: #f0f4fa; }
+    .qr-container p { font-size: 13px; color: #6b4f3a; }
+    .phone.dark-phone .qr-container p { color: rgba(200,210,230,0.5); }
+
+    .location-box {
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .phone.dark-phone .location-box {
+      background: rgba(30,35,50,0.4);
+      border-color: rgba(255,255,255,0.05);
+    }
+    .location-box h3 { font-size: 14px; font-weight: 700; color: #2d1f1a; margin-bottom: 6px; }
+    .phone.dark-phone .location-box h3 { color: #f0f4fa; }
+    .location-box h3 i { color: #e85078; margin-right: 8px; }
+    .phone.dark-phone .location-box h3 i { color: #FFD54F; }
+    .location-box .detail { font-size: 13px; color: #4a3a32; }
+    .phone.dark-phone .location-box .detail { color: rgba(200,210,230,0.7); }
+
+    .btn-checkin {
+      width: 100%;
+      padding: 14px;
+      border-radius: 40px;
+      font-size: 16px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #4CAF50, #43A047);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 24px rgba(76,175,80,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-checkin:hover { transform: scale(1.02); }
+    .btn-checkin:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-checkin.checked {
+      background: #9E9E9E;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+<div class="phone" id="phoneContainer">
+  <div class="top-bar">
+    <div class="back" id="backBtn"><i class="fas fa-chevron-left"></i></div>
+    <div class="title"><i class="fas fa-qrcode" style="color:#e85078;margin-right:8px;"></i>Event Check-in</div>
+    <div style="width:38px;"></div>
+  </div>
+
+  <div class="scroll-content">
+    <div class="qr-container">
+      <div class="qr-placeholder"><i class="fas fa-qrcode"></i></div>
+      <h3 id="eventName">Parichaya Vedika · June 2026</h3>
+      <p id="eventVenue">Novotel, Hitec City</p>
+    </div>
+
+    <div class="location-box">
+      <h3><i class="fas fa-map-marker-alt"></i> <span id="locTitle">Venue Location</span></h3>
+      <div class="detail" id="locDetail">Hitec City, Hyderabad - 500081</div>
+    </div>
+
+    <button class="btn-checkin" id="checkinBtn"><i class="fas fa-check"></i> Mark Presence</button>
+  </div>
+</div>
+<script>
+  (function() {
+    const phone = document.getElementById('phoneContainer');
+    const body = document.body;
+    if (localStorage.getItem('darkMode') === 'true') {
+      body.classList.add('dark-mode');
+      phone.classList.add('dark-phone');
+    }
+
+    const eventId = localStorage.getItem('currentEventId') || '1';
+    const isChecked = localStorage.getItem(`event_presence_${eventId}`) === 'true';
+    const eventData = JSON.parse(localStorage.getItem('currentEvent') || '{}');
+
+    document.getElementById('eventName').textContent = eventData.title || 'Event';
+    document.getElementById('eventVenue').textContent = eventData.venue || 'Venue TBD';
+    document.getElementById('locTitle').textContent = eventData.type === 'online' ? 'Online Meeting' : 'Venue Location';
+    document.getElementById('locDetail').textContent = eventData.location || 'Location TBD';
+
+    const btn = document.getElementById('checkinBtn');
+    if (isChecked) {
+      btn.innerHTML = '<i class="fas fa-check-circle"></i> Present ✓';
+      btn.className = 'btn-checkin checked';
+      btn.disabled = true;
+    }
+
+    btn.addEventListener('click', function() {
+      if (this.disabled) return;
+      const confirmCheck = confirm('Mark your presence at this event?');
+      if (confirmCheck) {
+        localStorage.setItem(`event_presence_${eventId}`, 'true');
+        alert('✅ Presence marked successfully!');
+        window.location.href = 'event-detail.html';
+      }
+    });
+
+    document.getElementById('backBtn').addEventListener('click', function() {
+      window.location.href = 'event-detail.html';
+    });
+  })();
+</script>
+</body>
+</html>

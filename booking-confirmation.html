@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Booking Confirmed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body {
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      padding: 16px; background: #f5f0ed; transition: background 0.3s;
+    }
+    body.dark-mode { background: #1a1e2a; }
+    .phone {
+      width: 390px; max-width: 100%; height: 844px; max-height: 95vh;
+      border-radius: 44px; background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(28px); border: 1px solid rgba(255,255,255,0.5);
+      overflow: hidden; position: relative; box-shadow: 0 40px 80px rgba(0,0,0,0.08);
+      z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 40px 30px; text-align: center;
+    }
+    .phone.dark-phone { background: rgba(20,24,38,0.85); border: 1px solid rgba(255,255,255,0.08); }
+    .success-icon { font-size: 80px; color: #4CAF50; margin-bottom: 20px; animation: bounceIn 0.6s ease; }
+    @keyframes bounceIn { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
+    h1 { font-size: 28px; color: #2d1f1a; margin-bottom: 8px; }
+    .phone.dark-phone h1 { color: #f0f4fa; }
+    .sub-text { font-size: 14px; color: #6b4f3a; margin-bottom: 24px; }
+    .phone.dark-phone .sub-text { color: rgba(200,210,230,0.5); }
+    .btn-primary {
+      padding: 14px 40px; border-radius: 40px; font-size: 16px; font-weight: 700;
+      background: linear-gradient(135deg, #e85078, #d04068); color: #fff;
+      border: none; cursor: pointer; transition: 0.3s; margin-bottom: 10px; width: 100%;
+    }
+    .btn-primary:hover { transform: scale(1.02); }
+    .btn-secondary {
+      padding: 14px 40px; border-radius: 40px; font-size: 16px; font-weight: 600;
+      background: transparent; color: #e85078; border: 2px solid #e85078;
+      cursor: pointer; transition: 0.3s; width: 100%;
+    }
+    .btn-secondary:hover { background: rgba(232,80,120,0.05); }
+    .phone.dark-phone .btn-secondary { color: #FFD54F; border-color: #FFD54F; }
+    .phone.dark-phone .btn-secondary:hover { background: rgba(255,213,79,0.05); }
+  </style>
+</head>
+<body>
+<div class="phone" id="phoneContainer">
+  <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+  <h1>Booking Confirmed! 🎉</h1>
+  <p class="sub-text">Your ticket has been booked successfully.<br/>Check your email for details.</p>
+  <button class="btn-primary" onclick="window.location.href='my-events.html'">View My Events</button>
+  <button class="btn-secondary" onclick="window.location.href='index.html'">Browse More Events</button>
+</div>
+
+<script>
+(function() {
+  const phone = document.getElementById('phoneContainer');
+  const body = document.body;
+  if (localStorage.getItem('darkMode') === 'true') { body.classList.add('dark-mode'); phone.classList.add('dark-phone'); }
+})();
+</script>
+</body>
+</html>

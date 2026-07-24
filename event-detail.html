@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Parichaya Vedika · Event Detail</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      padding: 16px; background: #f5f0ed; transition: background 0.3s;
+    }
+    body.dark-mode { background: #1a1e2a; }
+    .phone {
+      width: 390px; max-width: 100%; height: 844px; max-height: 95vh;
+      border-radius: 44px; background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(28px); border: 1px solid rgba(255,255,255,0.5);
+      overflow: hidden; position: relative; box-shadow: 0 40px 80px rgba(0,0,0,0.08);
+      z-index: 1; display: flex; flex-direction: column; padding: 20px 20px 0px;
+    }
+    .phone.dark-phone { background: rgba(20,24,38,0.85); border: 1px solid rgba(255,255,255,0.08); }
+    .phone::before {
+      content: ''; position: absolute; inset: -2px; border-radius: 46px; padding: 2px;
+      background: rgba(255,255,255,0.2); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: 0;
+      animation: borderGlow 6s ease-in-out infinite;
+    }
+    .phone.dark-phone::before { background: rgba(255,255,255,0.04); }
+    @keyframes borderGlow { 0%,100% { opacity: 0.5; } 50% { opacity: 0.9; } }
+    
+    .particles-container {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      overflow: hidden; pointer-events: none; z-index: 1; border-radius: 44px;
+    }
+    .particle {
+      position: absolute; border-radius: 50%; background: rgba(255,215,0,0.10);
+      animation: floatParticle linear infinite;
+    }
+    .particle:nth-child(1) { width: 6px; height: 6px; left: 10%; animation-duration: 8s; }
+    .particle:nth-child(2) { width: 10px; height: 10px; left: 20%; animation-duration: 10s; animation-delay: 1s; }
+    .particle:nth-child(3) { width: 4px; height: 4px; left: 30%; animation-duration: 7s; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 8px; height: 8px; left: 40%; animation-duration: 12s; animation-delay: 0.5s; }
+    .particle:nth-child(5) { width: 5px; height: 5px; left: 50%; animation-duration: 9s; animation-delay: 1.5s; }
+    .particle:nth-child(6) { width: 12px; height: 12px; left: 60%; animation-duration: 11s; animation-delay: 2.5s; }
+    .particle:nth-child(7) { width: 7px; height: 7px; left: 70%; animation-duration: 8s; animation-delay: 0.8s; }
+    .particle:nth-child(8) { width: 9px; height: 9px; left: 80%; animation-duration: 13s; animation-delay: 1.8s; }
+    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-duration: 6s; animation-delay: 3s; }
+    .particle:nth-child(10) { width: 11px; height: 11px; left: 15%; animation-duration: 10s; animation-delay: 2s; }
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; } 90% { opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1) rotate(720deg); opacity: 0; }
+    }
+
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 4px 0 12px; position: relative; z-index: 3;
+      border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 12px;
+    }
+    .phone.dark-phone .top-bar { border-bottom-color: rgba(255,255,255,0.05); }
+    .top-bar .back {
+      font-size: 20px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+      border-radius: 30px; background: rgba(255,255,255,0.3); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2); transition: 0.2s; cursor: pointer;
+    }
+    .phone.dark-phone .top-bar .back { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.06); }
+    .top-bar .title { font-size: 16px; font-weight: 600; color: #2d1f1a; }
+    .phone.dark-phone .top-bar .title { color: #f0f4fa; }
+    .top-bar .title i { margin-right: 6px; color: #e85078; }
+    .phone.dark-phone .top-bar .title i { color: #FFD54F; }
+
+    .detail-scroll { flex: 1; overflow-y: auto; padding-right: 4px; position: relative; z-index: 3; scrollbar-width: thin; }
+    .detail-scroll::-webkit-scrollbar { width: 3px; }
+    .detail-scroll::-webkit-scrollbar-thumb { background: rgba(232,80,120,0.3); border-radius: 10px; }
+
+    .detail-img { 
+      width: 100%; height: 200px; object-fit: cover; border-radius: 20px; 
+      background: linear-gradient(135deg, #f0e8e3, #e8ddd6);
+    }
+    .phone.dark-phone .detail-img { 
+      background: linear-gradient(135deg, #2a2e3e, #1a1e2e);
+      filter: brightness(0.85);
+    }
+    .detail-badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 16px; border-radius: 20px; background: #e85078; color: #fff; margin: 14px 0 8px; }
+    .phone.dark-phone .detail-badge { background: #FFD54F; color: #1a1e2a; }
+    .detail-title { font-size: 22px; font-weight: 800; color: #2d1f1a; margin-bottom: 6px; }
+    .phone.dark-phone .detail-title { color: #f0f4fa; }
+    .detail-meta { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #4a3a32; margin: 8px 0 14px; }
+    .phone.dark-phone .detail-meta { color: rgba(200,210,230,0.6); }
+    .detail-meta i { margin-right: 6px; color: #e85078; width: 18px; }
+    .phone.dark-phone .detail-meta i { color: #FFD54F; }
+    .detail-description { font-size: 14px; line-height: 1.8; color: #4a3a32; background: rgba(255,255,255,0.4); padding: 16px 18px; border-radius: 16px; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.2); margin: 6px 0 16px; white-space: pre-line; }
+    .phone.dark-phone .detail-description { color: rgba(200,210,230,0.8); background: rgba(30,35,50,0.4); border-color: rgba(255,255,255,0.05); }
+
+    .event-details-card { background: rgba(255,255,255,0.4); border-radius: 16px; padding: 16px 18px; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.2); margin: 6px 0 16px; }
+    .phone.dark-phone .event-details-card { background: rgba(30,35,50,0.4); border-color: rgba(255,255,255,0.05); }
+    .event-details-card .detail-row { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+    .phone.dark-phone .event-details-card .detail-row { border-bottom-color: rgba(255,255,255,0.05); }
+    .event-details-card .detail-row:last-child { border-bottom: none; }
+    .event-details-card .detail-icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(232,80,120,0.1); color: #e85078; flex-shrink: 0; }
+    .phone.dark-phone .event-details-card .detail-icon { background: rgba(255,213,79,0.1); color: #FFD54F; }
+    .event-details-card .detail-content { flex: 1; }
+    .event-details-card .detail-label { font-size: 11px; font-weight: 600; color: #6b4f3a; text-transform: uppercase; letter-spacing: 0.5px; }
+    .phone.dark-phone .event-details-card .detail-label { color: rgba(200,210,230,0.4); }
+    .event-details-card .detail-value { font-size: 14px; font-weight: 500; color: #2d1f1a; word-break: break-word; }
+    .phone.dark-phone .event-details-card .detail-value { color: #f0f4fa; }
+    .event-details-card .detail-value .zoom-link { color: #e85078; text-decoration: none; font-weight: 600; }
+    .phone.dark-phone .event-details-card .detail-value .zoom-link { color: #FFD54F; }
+    .event-details-card .detail-value .zoom-link:hover { text-decoration: underline; }
+
+    .participants-section { background: rgba(255,255,255,0.4); border-radius: 16px; padding: 16px 18px; backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.2); margin: 6px 0 16px; }
+    .phone.dark-phone .participants-section { background: rgba(30,35,50,0.4); border-color: rgba(255,255,255,0.05); }
+    .participants-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .participants-header h3 { font-size: 16px; color: #2d1f1a; font-weight: 600; }
+    .phone.dark-phone .participants-header h3 { color: #f0f4fa; }
+    .view-all-btn { padding: 6px 16px; border-radius: 20px; background: linear-gradient(135deg, #e85078, #d04068); color: #fff; border: none; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.25s; display: flex; align-items: center; gap: 6px; }
+    .view-all-btn:hover { transform: scale(1.05); box-shadow: 0 4px 16px rgba(232,80,120,0.3); }
+    .phone.dark-phone .view-all-btn { background: linear-gradient(135deg, #FFD54F, #FF9800); color: #1a1e2a; }
+    .participants-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .participant-avatar { text-align: center; cursor: pointer; transition: 0.2s; }
+    .participant-avatar:hover { transform: translateY(-2px); }
+    .participant-avatar .avatar-circle { width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 4px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 18px; color: #fff; background: linear-gradient(135deg, #e85078, #d04068); border: 2px solid rgba(255,255,255,0.3); position: relative; }
+    .phone.dark-phone .participant-avatar .avatar-circle { border-color: rgba(255,255,255,0.1); }
+    .participant-avatar .avatar-circle.present { border: 3px solid #4CAF50; box-shadow: 0 0 20px rgba(76,175,80,0.3); }
+    .participant-avatar .avatar-circle .presence-badge {
+      position: absolute; bottom: -4px; right: -4px; background: #4CAF50; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #fff; border: 2px solid #fff;
+    }
+    .phone.dark-phone .participant-avatar .avatar-circle .presence-badge { border-color: #2a2e3e; }
+    .participant-avatar .avatar-name { font-size: 10px; color: #4a3a32; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .phone.dark-phone .participant-avatar .avatar-name { color: rgba(200,210,230,0.6); }
+    .participant-avatar .online-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; border: 2px solid #fff; margin-top: -8px; }
+    .phone.dark-phone .participant-avatar .online-dot { border-color: #2a2e3e; }
+
+    .detail-footer { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid rgba(0,0,0,0.05); margin: 4px 0 8px; }
+    .phone.dark-phone .detail-footer { border-top-color: rgba(255,255,255,0.05); }
+    .detail-price { font-size: 22px; font-weight: 800; color: #e85078; }
+    .phone.dark-phone .detail-price { color: #FFD54F; }
+    .detail-price small { font-weight: 400; font-size: 14px; color: #6b4f3a; }
+    .phone.dark-phone .detail-price small { color: rgba(200,210,230,0.4); }
+
+    .btn-book, .btn-presence, .btn-checkin { 
+      padding: 12px 32px; border-radius: 60px; font-size: 16px; font-weight: 700; 
+      border: none; cursor: pointer; transition: 0.25s; display: flex; align-items: center; gap: 10px; 
+    }
+    .btn-book { background: linear-gradient(135deg, #e85078, #d04068); color: #fff; box-shadow: 0 4px 24px rgba(232,80,120,0.25); }
+    .btn-book:hover { transform: scale(1.03); box-shadow: 0 8px 32px rgba(232,80,120,0.35); }
+    .phone.dark-phone .btn-book { background: linear-gradient(135deg, #FFD54F, #FF9800); color: #1a1e2a; }
+    
+    .btn-presence { background: linear-gradient(135deg, #4CAF50, #45a049); color: #fff; box-shadow: 0 4px 24px rgba(76,175,80,0.25); }
+    .btn-presence:hover { transform: scale(1.03); box-shadow: 0 8px 32px rgba(76,175,80,0.35); }
+    .btn-presence:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+    .btn-presence.present { background: linear-gradient(135deg, #2196F3, #1976D2); }
+    
+    .btn-checkin { background: linear-gradient(135deg, #FF5722, #D84315); color: #fff; box-shadow: 0 4px 24px rgba(255,87,34,0.25); animation: pulse-checkin 2s infinite; }
+    .btn-checkin:hover { transform: scale(1.03); box-shadow: 0 8px 32px rgba(255,87,34,0.35); }
+    .btn-checkin:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; animation: none; }
+    @keyframes pulse-checkin { 0%,100% { box-shadow: 0 4px 24px rgba(255,87,34,0.25); } 50% { box-shadow: 0 4px 40px rgba(255,87,34,0.4); } }
+    
+    .seats-info { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b4f3a; }
+    .phone.dark-phone .seats-info { color: rgba(200,210,230,0.5); }
+    .seats-info i { color: #4CAF50; font-size: 12px; }
+    .booking-status { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin: 8px 0; }
+    .booking-status.booked { background: #4CAF50; color: #fff; }
+    .booking-status.pending { background: #FF9800; color: #fff; }
+    .booking-status.cancelled { background: #f44336; color: #fff; }
+    .booking-status.present-status { background: #2196F3; color: #fff; }
+    .booking-status.location-verified { background: #FF5722; color: #fff; }
+
+    .location-info-box {
+      background: linear-gradient(135deg, rgba(255,87,34,0.1), rgba(232,80,120,0.05));
+      border: 1px solid rgba(255,87,34,0.2);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 8px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .location-info-box i { font-size: 20px; color: #FF5722; }
+    .location-info-box .info-text { font-size: 13px; color: #4a3a32; }
+    .phone.dark-phone .location-info-box .info-text { color: rgba(200,210,230,0.8); }
+    .location-info-box .info-text strong { color: #2d1f1a; }
+    .phone.dark-phone .location-info-box .info-text strong { color: #f0f4fa; }
+    .location-info-box .info-text .sub { font-size: 12px; opacity: 0.8; }
+
+    .toast-container {
+      position: absolute; top: 20px; left: 50%; transform: translateX(-50%); z-index: 100; width: 90%; max-width: 340px; pointer-events: none;
+    }
+    .toast {
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-radius: 16px; padding: 14px 18px; margin-bottom: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.12); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 12px; transform: translateX(-50%) translateY(-100px); opacity: 0; transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: auto; width: 100%;
+    }
+    .toast.show { transform: translateX(0) translateY(0); opacity: 1; }
+    .toast.hide { transform: translateX(0) translateY(-20px); opacity: 0; }
+    .phone.dark-phone .toast { background: rgba(30,35,50,0.95); border-color: rgba(255,255,255,0.08); }
+    .toast-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .toast-icon.success { background: rgba(76,175,80,0.15); color: #4CAF50; }
+    .toast-icon.error { background: rgba(244,67,54,0.15); color: #f44336; }
+    .toast-icon.info { background: rgba(33,150,243,0.15); color: #2196F3; }
+    .toast-icon.warning { background: rgba(255,152,0,0.15); color: #FF9800; }
+    .toast-icon.location { background: rgba(255,87,34,0.15); color: #FF5722; }
+    .toast-content { flex: 1; }
+    .toast-title { font-size: 13px; font-weight: 600; color: #2d1f1a; margin-bottom: 2px; }
+    .phone.dark-phone .toast-title { color: #f0f4fa; }
+    .toast-message { font-size: 12px; color: #6b4f3a; line-height: 1.4; }
+    .phone.dark-phone .toast-message { color: rgba(200,210,230,0.6); }
+    .toast-close { width: 24px; height: 24px; border-radius: 50%; border: none; background: rgba(0,0,0,0.05); cursor: pointer; display: flex; align-items: center; justify-content: center; color: #6b4f3a; transition: 0.2s; flex-shrink: 0; }
+    .toast-close:hover { background: rgba(0,0,0,0.1); }
+    .phone.dark-phone .toast-close { color: rgba(200,210,230,0.4); }
+
+    .modal-overlay {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 30px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; border-radius: 44px;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .modal-box {
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-radius: 24px; padding: 28px 24px 24px; max-width: 340px; width: 100%; transform: scale(0.9) translateY(20px); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 30px 80px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.3);
+    }
+    .modal-overlay.active .modal-box { transform: scale(1) translateY(0); }
+    .phone.dark-phone .modal-box { background: rgba(30,35,50,0.95); border-color: rgba(255,255,255,0.08); }
+    .modal-icon { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; }
+    .modal-icon.success { background: rgba(76,175,80,0.15); color: #4CAF50; }
+    .modal-icon.warning { background: rgba(255,152,0,0.15); color: #FF9800; }
+    .modal-icon.info { background: rgba(33,150,243,0.15); color: #2196F3; }
+    .modal-icon.location { background: rgba(255,87,34,0.15); color: #FF5722; }
+    .modal-title { font-size: 20px; font-weight: 700; color: #2d1f1a; text-align: center; margin-bottom: 8px; }
+    .phone.dark-phone .modal-title { color: #f0f4fa; }
+    .modal-desc { font-size: 14px; color: #6b4f3a; text-align: center; line-height: 1.6; margin-bottom: 20px; }
+    .phone.dark-phone .modal-desc { color: rgba(200,210,230,0.6); }
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions .btn-modal { flex: 1; padding: 12px; border-radius: 12px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.25s; }
+    .modal-actions .btn-modal.primary { background: linear-gradient(135deg, #e85078, #d04068); color: #fff; }
+    .modal-actions .btn-modal.primary:hover { transform: scale(1.02); box-shadow: 0 4px 16px rgba(232,80,120,0.3); }
+    .modal-actions .btn-modal.secondary { background: rgba(0,0,0,0.05); color: #4a3a32; }
+    .modal-actions .btn-modal.secondary:hover { background: rgba(0,0,0,0.1); }
+    .phone.dark-phone .modal-actions .btn-modal.secondary { background: rgba(255,255,255,0.05); color: rgba(200,210,230,0.6); }
+    .modal-actions .btn-modal.success-btn { background: linear-gradient(135deg, #4CAF50, #45a049); color: #fff; }
+    .modal-actions .btn-modal.success-btn:hover { transform: scale(1.02); box-shadow: 0 4px 16px rgba(76,175,80,0.3); }
+    .modal-actions .btn-modal.location-btn { background: linear-gradient(135deg, #FF5722, #D84315); color: #fff; }
+    .modal-actions .btn-modal.location-btn:hover { transform: scale(1.02); box-shadow: 0 4px 16px rgba(255,87,34,0.3); }
+
+    .bottom-nav {
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 8px 0 12px; background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(28px); border-top: 1px solid rgba(255,255,255,0.3);
+      position: relative; z-index: 3; margin: 0 -20px; padding-left: 20px; padding-right: 20px;
+    }
+    .phone.dark-phone .bottom-nav { background: rgba(20,24,38,0.7); border-top-color: rgba(255,255,255,0.05); }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 4px 12px; border-radius: 16px; transition: 0.3s ease;
+      cursor: pointer; position: relative; min-width: 48px;
+    }
+    .nav-item .nav-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #8a7a72; }
+    .phone.dark-phone .nav-item .nav-icon { color: #6a7a8a; }
+    .nav-item .nav-label { font-size: 9px; font-weight: 500; color: #8a7a72; }
+    .phone.dark-phone .nav-item .nav-label { color: #6a7a8a; }
+    .nav-item.active .nav-icon { color: #e85078; background: rgba(232,80,120,0.12); transform: scale(1.05); }
+    .phone.dark-phone .nav-item.active .nav-icon { color: #FFD54F; background: rgba(255,213,79,0.10); }
+    .nav-item.active .nav-label { color: #e85078; font-weight: 600; }
+    .phone.dark-phone .nav-item.active .nav-label { color: #FFD54F; }
+    .nav-item.active::after {
+      content: ''; position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      width: 20px; height: 3px; border-radius: 4px; background: linear-gradient(90deg, #e85078, #d04068);
+      animation: slideIn 0.3s ease;
+    }
+    .phone.dark-phone .nav-item.active::after { background: linear-gradient(90deg, #FFD54F, #FF9800); }
+    @keyframes slideIn { from { width: 0; opacity: 0; } to { width: 20px; opacity: 1; } }
+
+    @media (max-width: 420px) {
+      .phone { border-radius: 32px; height: 98vh; max-height: 98vh; padding: 16px 14px 0; }
+      .bottom-nav { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+      .nav-item { min-width: 40px; padding: 2px 8px; }
+      .nav-item .nav-icon { width: 24px; height: 24px; font-size: 16px; }
+      .nav-item .nav-label { font-size: 8px; }
+      .modal-box { padding: 24px 20px 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="phone" id="phoneContainer">
+  <div class="particles-container"><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div></div>
+  
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <div class="modal-icon" id="modalIcon">✅</div>
+      <div class="modal-title" id="modalTitle">Success!</div>
+      <div class="modal-desc" id="modalDesc">Your action was completed successfully.</div>
+      <div class="modal-actions" id="modalActions">
+        <button class="btn-modal primary" id="modalConfirmBtn">Continue</button>
+        <button class="btn-modal secondary" id="modalCancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-bar">
+    <div class="back" id="backBtn"><i class="fas fa-chevron-left"></i></div>
+    <div class="title"><i class="fas fa-calendar-alt"></i> Event Details</div>
+    <div style="width:38px;"></div>
+  </div>
+  
+  <div class="detail-scroll" id="detailScroll">
+    <img class="detail-img" id="detailImg" src="" alt="Event Image" onerror="this.style.display='none';" />
+    <span class="detail-badge" id="detailBadge">🟢 Online</span>
+    <div class="detail-title" id="detailTitle">Event Title</div>
+    <div id="bookingStatusContainer"></div>
+    <div id="locationStatusContainer"></div>
+    <div class="detail-meta" id="detailMeta"></div>
+    <div class="detail-description" id="detailDescription"></div>
+    <div class="event-details-card" id="eventDetailsCard"></div>
+    <div class="participants-section">
+      <div class="participants-header">
+        <h3><i class="fas fa-users" style="color:#e85078;margin-right:8px;"></i>Event Participants</h3>
+        <button class="view-all-btn" id="viewAllParticipants"><i class="fas fa-arrow-right"></i> View All</button>
+      </div>
+      <div class="participants-grid" id="participantsGrid"></div>
+    </div>
+    <div class="detail-footer">
+      <div>
+        <div class="detail-price" id="detailPrice">₹499 <small>per person</small></div>
+        <div class="seats-info" id="detailSeats"><i class="fas fa-circle"></i> 45 seats left</div>
+      </div>
+      <div id="actionButtonContainer">
+        <button class="btn-book" id="bookBtn"><i class="fas fa-ticket-alt"></i> Register Now</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="bottom-nav">
+    <div class="nav-item" data-nav="events"><div class="nav-icon"><i class="fas fa-home"></i></div><span class="nav-label">Home</span></div>
+    <div class="nav-item" data-nav="my-events"><div class="nav-icon"><i class="fas fa-calendar-check"></i></div><span class="nav-label">My Events</span></div>
+    <div class="nav-item" data-nav="shortlisted"><div class="nav-icon"><i class="fas fa-star"></i></div><span class="nav-label">Shortlisted</span></div>
+    <div class="nav-item" data-nav="gallery"><div class="nav-icon"><i class="fas fa-images"></i></div><span class="nav-label">Gallery</span></div>
+    <div class="nav-item" data-nav="orders"><div class="nav-icon"><i class="fas fa-shopping-bag"></i></div><span class="nav-label">My Bookings</span></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const phone = document.getElementById('phoneContainer');
+  const body = document.body;
+  if (localStorage.getItem('darkMode') === 'true') { body.classList.add('dark-mode'); phone.classList.add('dark-phone'); }
+
+  // ==========================================
+  // TOAST SYSTEM
+  // ==========================================
+  function showToast(title, message, type = 'success', duration = 4000) {
+    const container = document.getElementById('toastContainer');
+    const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️', location: '📍' };
+    
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `
+      <div class="toast-icon ${type}">${icons[type] || '✅'}</div>
+      <div class="toast-content">
+        <div class="toast-title">${title}</div>
+        <div class="toast-message">${message}</div>
+      </div>
+      <button class="toast-close"><i class="fas fa-times"></i></button>
+    `;
+    
+    container.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    
+    toast.querySelector('.toast-close').addEventListener('click', () => {
+      toast.classList.remove('show');
+      toast.classList.add('hide');
+      setTimeout(() => toast.remove(), 500);
+    });
+    
+    setTimeout(() => {
+      if (toast.parentNode) {
+        toast.classList.remove('show');
+        toast.classList.add('hide');
+        setTimeout(() => toast.remove(), 500);
+      }
+    }, duration);
+  }
+
+  // ==========================================
+  // MODAL SYSTEM
+  // ==========================================
+  function showModal(options) {
+    return new Promise((resolve) => {
+      const overlay = document.getElementById('modalOverlay');
+      const icon = document.getElementById('modalIcon');
+      const title = document.getElementById('modalTitle');
+      const desc = document.getElementById('modalDesc');
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      const cancelBtn = document.getElementById('modalCancelBtn');
+      
+      icon.textContent = options.icon || '✅';
+      icon.className = `modal-icon ${options.type || 'success'}`;
+      title.textContent = options.title || 'Success!';
+      desc.textContent = options.message || 'Your action was completed successfully.';
+      
+      if (options.showCancel === false) {
+        cancelBtn.style.display = 'none';
+        confirmBtn.style.width = '100%';
+      } else {
+        cancelBtn.style.display = 'block';
+        confirmBtn.style.width = '';
+      }
+      
+      confirmBtn.textContent = options.confirmText || 'Continue';
+      cancelBtn.textContent = options.cancelText || 'Cancel';
+      confirmBtn.className = `btn-modal ${options.confirmClass || 'primary'}`;
+      
+      overlay.classList.add('active');
+      
+      confirmBtn.onclick = function() {
+        overlay.classList.remove('active');
+        resolve(true);
+      };
+      
+      cancelBtn.onclick = function() {
+        overlay.classList.remove('active');
+        resolve(false);
+      };
+      
+      overlay.onclick = function(e) {
+        if (e.target === overlay) {
+          overlay.classList.remove('active');
+          resolve(false);
+        }
+      };
+    });
+  }
+
+  // ==========================================
+  // LOCATION CHECK-IN SIMULATION
+  // ==========================================
+  function simulateLocationCheck() {
+    return new Promise((resolve) => {
+      let attempts = 0;
+      const maxAttempts = 3;
+      
+      const checkLocation = async () => {
+        attempts++;
+        showToast('📍 Locating you...', `Attempt ${attempts}/${maxAttempts}`, 'location', 2000);
+        await new Promise(r => setTimeout(r, 1500));
+        
+        const successRate = attempts === 1 ? 0.7 : attempts === 2 ? 0.9 : 1;
+        const isNearVenue = Math.random() < successRate;
+        
+        if (isNearVenue) {
+          resolve(true);
+        } else if (attempts < maxAttempts) {
+          showToast('📍 Still searching...', 'Moving closer to venue location', 'location', 2000);
+          await new Promise(r => setTimeout(r, 1000));
+          checkLocation();
+        } else {
+          resolve(false);
+        }
+      };
+      
+      checkLocation();
+    });
+  }
+
+  // ==========================================
+  // MAIN LOGIC
+  // ==========================================
+  let eventData = null, eventId = null;
+  try {
+    const stored = localStorage.getItem('currentEvent');
+    if (stored) { eventData = JSON.parse(stored); eventId = localStorage.getItem('currentEventId'); }
+  } catch(e) {}
+
+  const fromMyEvents = localStorage.getItem('fromMyEvents') === 'true';
+  const fromEvents = localStorage.getItem('fromEvents') === 'true';
+  const fromBooking = localStorage.getItem('fromBooking') === 'true';
+  const fromParticipants = localStorage.getItem('fromEventDetail') === 'true';
+  
+  const isBooked = localStorage.getItem('isBooked') === 'true' || localStorage.getItem(`event_booked_${eventId}`) === 'true';
+  const presenceMarked = localStorage.getItem('presenceMarked') === 'true' && localStorage.getItem(`event_presence_${eventId}`) === 'true';
+  const locationChecked = localStorage.getItem(`location_checked_${eventId}`) === 'true';
+
+  const fallbackData = {
+    id: '1', title: 'Parichaya Vedika · June 2026', type: 'online', badge: '🟢 Online',
+    date: '20 June 2026', time: '6:00 PM IST', venue: 'Online · Zoom',
+    participants: '120+ verified members', fee: '₹499', seats: '45 out of 120',
+    description: 'Connect with verified brides and grooms from across India.',
+    zoomLink: 'https://zoom.us/j/123456789?pwd=abc123',
+    location: 'Zoom Meeting ID: 123-456-789\nPasscode: 123456',
+    status: 'upcoming'
+  };
+
+  const imageMap = {
+    '1': 'https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '2': 'https://images.pexels.com/photos/2604478/pexels-photo-2604478.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '3': 'https://images.pexels.com/photos/3194523/pexels-photo-3194523.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '4': 'https://images.pexels.com/photos/3182764/pexels-photo-3182764.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '5': 'https://images.pexels.com/photos/3184290/pexels-photo-3184290.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '6': 'https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=600'
+  };
+
+  const data = eventData || fallbackData;
+  const id = eventId || '1';
+  const isEventOngoing = data.status === 'ongoing' || data.status === 'week' || false;
+  const isOffline = data.type === 'offline';
+
+  const participants = [
+    { name: 'Priya S.', age: 26, online: true, color: '#e85078', present: true },
+    { name: 'Rahul K.', age: 28, online: true, color: '#FF6B6B', present: false },
+    { name: 'Anjali M.', age: 25, online: false, color: '#4ECDC4', present: true },
+    { name: 'Vikram R.', age: 29, online: true, color: '#45B7D1', present: false }
+  ];
+
+  if (presenceMarked) {
+    const currentUser = { name: 'You', age: 27, online: true, color: '#e85078', present: true, isYou: true };
+    const existingYou = participants.find(p => p.isYou);
+    if (!existingYou) {
+      participants.unshift(currentUser);
+    } else {
+      existingYou.present = true;
+    }
+  }
+
+  document.getElementById('detailImg').src = imageMap[id] || imageMap['1'];
+  document.getElementById('detailBadge').textContent = data.badge || 'Event';
+  document.getElementById('detailTitle').textContent = data.title || 'Event Title';
+  document.getElementById('detailMeta').innerHTML = `
+    <span><i class="far fa-calendar-alt"></i> ${data.date || 'TBD'}</span>
+    <span><i class="far fa-clock"></i> ${data.time || 'TBD'}</span>
+    <span><i class="fas fa-map-pin"></i> ${data.venue || 'TBD'}</span>
+    <span><i class="fas fa-users"></i> ${data.participants || 'TBD'}</span>
+  `;
+  document.getElementById('detailDescription').textContent = data.description || 'No description available.';
+  document.getElementById('detailPrice').innerHTML = `${data.fee || '₹499'} <small>per person</small>`;
+  document.getElementById('detailSeats').innerHTML = `<i class="fas fa-circle"></i> ${data.seats || 'Seats available'}`;
+
+  // Render event details
+  const card = document.getElementById('eventDetailsCard');
+  if (data.type === 'online') {
+    card.innerHTML = `
+      <div class="detail-row"><div class="detail-icon"><i class="fas fa-video"></i></div><div class="detail-content"><div class="detail-label">Meeting Platform</div><div class="detail-value">${data.venue || 'Zoom'}</div></div></div>
+      <div class="detail-row"><div class="detail-icon"><i class="fas fa-link"></i></div><div class="detail-content"><div class="detail-label">Meeting Link</div><div class="detail-value">${data.zoomLink ? `<a href="${data.zoomLink}" target="_blank" class="zoom-link"><i class="fas fa-external-link-alt"></i> Click to Join</a>` : 'Link shared after booking'}</div></div></div>
+      <div class="detail-row"><div class="detail-icon"><i class="fas fa-info-circle"></i></div><div class="detail-content"><div class="detail-label">Details</div><div class="detail-value">${data.location || 'Meeting ID shared after booking'}</div></div></div>
+    `;
+  } else {
+    card.innerHTML = `
+      <div class="detail-row"><div class="detail-icon"><i class="fas fa-map-marker-alt"></i></div><div class="detail-content"><div class="detail-label">Venue</div><div class="detail-value">${data.location || data.venue || 'Venue details shared after booking'}</div></div></div>
+      <div class="detail-row"><div class="detail-icon"><i class="fas fa-clock"></i></div><div class="detail-content"><div class="detail-label">Reporting Time</div><div class="detail-value">Arrive 30 min before start</div></div></div>
+      <div class="detail-row"><div class="detail-icon"><i class="fas fa-tshirt"></i></div><div class="detail-content"><div class="detail-label">Dress Code</div><div class="detail-value">${data.dressCode || 'Traditional/Ethnic wear'}</div></div></div>
+    `;
+  }
+
+  // Render participants with presence indicator
+  document.getElementById('participantsGrid').innerHTML = participants.map(p => `
+    <div class="participant-avatar">
+      <div class="avatar-circle ${p.present ? 'present' : ''}" style="background:${p.color}">
+        ${p.name.charAt(0)}
+        ${p.present ? '<span class="presence-badge"><i class="fas fa-check"></i></span>' : ''}
+      </div>
+      <div class="avatar-name">${p.name}${p.isYou ? ' (You)' : ''}</div>
+      ${p.online ? '<div class="online-dot"></div>' : ''}
+    </div>
+  `).join('');
+
+  // View All Participants - goes to participants page
+  document.getElementById('viewAllParticipants').addEventListener('click', function() {
+    localStorage.setItem('currentEvent', JSON.stringify(data));
+    localStorage.setItem('currentEventId', id);
+    localStorage.setItem('fromEventDetail', 'true');
+    localStorage.removeItem('fromMyEvents');
+    localStorage.removeItem('fromEvents');
+    localStorage.removeItem('fromBooking');
+    window.location.href = 'participants.html';
+  });
+
+  // ==========================================
+  // LOCATION STATUS (Only for offline events)
+  // ==========================================
+  const locationStatusContainer = document.getElementById('locationStatusContainer');
+  if (isOffline && isBooked) {
+    if (locationChecked) {
+      locationStatusContainer.innerHTML = `
+        <div class="location-info-box">
+          <i class="fas fa-check-circle" style="color:#4CAF50;"></i>
+          <div class="info-text">
+            <strong>📍 Location Verified!</strong>
+            <div class="sub">You have successfully checked-in at the venue.</div>
+          </div>
+        </div>
+      `;
+    } else if (isEventOngoing && !presenceMarked) {
+      locationStatusContainer.innerHTML = `
+        <div class="location-info-box">
+          <i class="fas fa-map-pin" style="color:#FF5722; animation: pulse-checkin 2s infinite;"></i>
+          <div class="info-text">
+            <strong>📍 Check-in Required</strong>
+            <div class="sub">Please check-in at the venue to mark your presence.</div>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  // Booking status
+  if (isBooked) {
+    if (presenceMarked) {
+      document.getElementById('bookingStatusContainer').innerHTML = `
+        <div class="booking-status present-status">✅ Present & Verified</div>
+      `;
+    } else if (locationChecked && isOffline) {
+      document.getElementById('bookingStatusContainer').innerHTML = `
+        <div class="booking-status location-verified">📍 Location Verified</div>
+      `;
+    } else {
+      document.getElementById('bookingStatusContainer').innerHTML = `<div class="booking-status booked">✅ Booking Confirmed</div>`;
+    }
+  }
+
+  // ==========================================
+  // ACTION BUTTON - CORRECT FLOW FOR BOTH
+  // ==========================================
+  const actionContainer = document.getElementById('actionButtonContainer');
+  
+  if (isBooked && isEventOngoing && !presenceMarked) {
+    
+    // For OFFLINE events - Show Check-in button first
+    if (isOffline && !locationChecked) {
+      const checkinBtn = document.createElement('button');
+      checkinBtn.className = 'btn-checkin';
+      checkinBtn.id = 'checkinBtn';
+      checkinBtn.innerHTML = '<i class="fas fa-map-pin"></i> 📍 Check-in at Venue';
+      actionContainer.innerHTML = '';
+      actionContainer.appendChild(checkinBtn);
+      
+      document.getElementById('checkinBtn').addEventListener('click', async function() {
+        if (this.disabled) return;
+        
+        const modalResult = await showModal({
+          icon: '📍',
+          type: 'location',
+          title: 'Check-in at Venue',
+          message: 'We need to verify your location at the event venue. Please confirm you are physically present at the venue location.',
+          confirmText: '📍 I\'m Here! Check-in',
+          cancelText: 'Not Yet',
+          confirmClass: 'location-btn',
+          showCancel: true
+        });
+        
+        if (modalResult) {
+          this.disabled = true;
+          this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+          
+          const locationVerified = await simulateLocationCheck();
+          
+          if (locationVerified) {
+            localStorage.setItem(`location_checked_${id}`, 'true');
+            showToast('📍 Check-in Successful!', 'You have been verified at the venue location.', 'location', 3000);
+            
+            // Update location status
+            locationStatusContainer.innerHTML = `
+              <div class="location-info-box">
+                <i class="fas fa-check-circle" style="color:#4CAF50;"></i>
+                <div class="info-text">
+                  <strong>📍 Location Verified!</strong>
+                  <div class="sub">You have successfully checked-in at the venue.</div>
+                </div>
+              </div>
+            `;
+            
+            document.getElementById('bookingStatusContainer').innerHTML = `
+              <div class="booking-status location-verified">📍 Location Verified</div>
+            `;
+            
+            // Now show Mark Presence button
+            const presenceBtn = document.createElement('button');
+            presenceBtn.className = 'btn-presence';
+            presenceBtn.id = 'presenceBtn';
+            presenceBtn.innerHTML = '<i class="fas fa-user-check"></i> Mark Presence';
+            actionContainer.innerHTML = '';
+            actionContainer.appendChild(presenceBtn);
+            
+            showToast('✅ Location Verified!', 'Now mark your presence to confirm attendance.', 'success', 3000);
+            
+            // Add presence click handler
+            document.getElementById('presenceBtn').addEventListener('click', async function() {
+              if (this.disabled) return;
+              
+              const modalResult = await showModal({
+                icon: '✅',
+                type: 'info',
+                title: 'Confirm Attendance',
+                message: 'You have successfully checked-in. Confirm your attendance at this event.',
+                confirmText: '✅ Yes, I\'m Present',
+                cancelText: 'Not Now',
+                confirmClass: 'success-btn',
+                showCancel: true
+              });
+              
+              if (modalResult) {
+                localStorage.setItem('presenceMarked', 'true');
+                localStorage.setItem(`event_presence_${id}`, 'true');
+                
+                showToast('Attendance Confirmed! ✅', 'You have been marked present at the venue.', 'success');
+                
+                this.innerHTML = '<i class="fas fa-check-circle"></i> ✅ Present ✓';
+                this.classList.add('present');
+                this.disabled = true;
+                
+                document.getElementById('bookingStatusContainer').innerHTML = `
+                  <div class="booking-status present-status">✅ Present & Verified</div>
+                `;
+                
+                locationStatusContainer.innerHTML = `
+                  <div class="location-info-box" style="border-color: rgba(76,175,80,0.3);">
+                    <i class="fas fa-check-circle" style="color:#4CAF50;"></i>
+                    <div class="info-text">
+                      <strong>✅ You're marked as Present!</strong>
+                      <div class="sub">Your attendance has been recorded for this event.</div>
+                    </div>
+                  </div>
+                `;
+                
+                // Add current user to participants
+                const grid = document.getElementById('participantsGrid');
+                const youExists = participants.find(p => p.isYou);
+                if (!youExists) {
+                  participants.unshift({ name: 'You', age: 27, online: true, color: '#e85078', present: true, isYou: true });
+                } else {
+                  youExists.present = true;
+                }
+                grid.innerHTML = participants.map(p => `
+                  <div class="participant-avatar">
+                    <div class="avatar-circle ${p.present ? 'present' : ''}" style="background:${p.color}">
+                      ${p.name.charAt(0)}
+                      ${p.present ? '<span class="presence-badge"><i class="fas fa-check"></i></span>' : ''}
+                    </div>
+                    <div class="avatar-name">${p.name}${p.isYou ? ' (You)' : ''}</div>
+                    ${p.online ? '<div class="online-dot"></div>' : ''}
+                  </div>
+                `).join('');
+              }
+            });
+            
+          } else {
+            this.disabled = false;
+            this.innerHTML = '<i class="fas fa-map-pin"></i> 📍 Check-in at Venue';
+            showToast('⚠️ Location Verification Failed', 'Please make sure you are at the venue location.', 'error', 3000);
+          }
+        }
+      });
+    }
+    // For ONLINE events OR offline events that already have location checked
+    else {
+      const presenceBtn = document.createElement('button');
+      presenceBtn.className = 'btn-presence';
+      presenceBtn.id = 'presenceBtn';
+      presenceBtn.innerHTML = '<i class="fas fa-user-check"></i> Mark Presence';
+      actionContainer.innerHTML = '';
+      actionContainer.appendChild(presenceBtn);
+      
+      document.getElementById('presenceBtn').addEventListener('click', async function() {
+        if (this.disabled) return;
+        
+        const modalResult = await showModal({
+          icon: '✅',
+          type: 'info',
+          title: isOffline ? 'Confirm Attendance' : 'Mark Presence',
+          message: isOffline ? 
+            'You have successfully checked-in. Confirm your attendance at this event.' : 
+            'Mark yourself as present for this online event.',
+          confirmText: isOffline ? '✅ Yes, I\'m Present' : '✅ Mark Present',
+          cancelText: 'Not Now',
+          confirmClass: 'success-btn',
+          showCancel: true
+        });
+        
+        if (modalResult) {
+          localStorage.setItem('presenceMarked', 'true');
+          localStorage.setItem(`event_presence_${id}`, 'true');
+          
+          showToast(
+            'Attendance Confirmed! ✅',
+            isOffline ? 'You have been marked present at the venue.' : 'Your virtual attendance has been recorded.',
+            'success'
+          );
+          
+          this.innerHTML = '<i class="fas fa-check-circle"></i> ✅ Present ✓';
+          this.classList.add('present');
+          this.disabled = true;
+          
+          document.getElementById('bookingStatusContainer').innerHTML = `
+            <div class="booking-status present-status">✅ Present & Verified</div>
+          `;
+          
+          // Add current user to participants
+          const grid = document.getElementById('participantsGrid');
+          const youExists = participants.find(p => p.isYou);
+          if (!youExists) {
+            participants.unshift({ name: 'You', age: 27, online: true, color: '#e85078', present: true, isYou: true });
+          } else {
+            youExists.present = true;
+          }
+          grid.innerHTML = participants.map(p => `
+            <div class="participant-avatar">
+              <div class="avatar-circle ${p.present ? 'present' : ''}" style="background:${p.color}">
+                ${p.name.charAt(0)}
+                ${p.present ? '<span class="presence-badge"><i class="fas fa-check"></i></span>' : ''}
+              </div>
+              <div class="avatar-name">${p.name}${p.isYou ? ' (You)' : ''}</div>
+              ${p.online ? '<div class="online-dot"></div>' : ''}
+            </div>
+          `).join('');
+        }
+      });
+    }
+  } 
+  else if (isBooked && presenceMarked) {
+    actionContainer.innerHTML = `
+      <button class="btn-presence present" disabled>
+        <i class="fas fa-check-circle"></i> ✅ Present ✓
+      </button>
+    `;
+  } 
+  else if (isBooked && !isEventOngoing) {
+    actionContainer.innerHTML = `
+      <button class="btn-presence" style="background:linear-gradient(135deg,#9E9E9E,#757575);cursor:not-allowed;" disabled>
+        <i class="fas fa-clock"></i> Event Starts Soon
+      </button>
+    `;
+  } 
+  else if (isBooked) {
+    actionContainer.innerHTML = `
+      <button class="btn-presence" style="background:linear-gradient(135deg,#9E9E9E,#757575);cursor:not-allowed;" disabled>
+        <i class="fas fa-check-circle"></i> Already Booked
+      </button>
+    `;
+  } 
+  else {
+    document.getElementById('bookBtn').addEventListener('click', function() {
+      localStorage.setItem('selectedEvent', JSON.stringify(data));
+      localStorage.setItem('selectedEventId', id);
+      localStorage.setItem('fromEvents', 'true');
+      localStorage.removeItem('fromBooking');
+      window.location.href = 'booking.html';
+    });
+  }
+
+  // Back button - goes back to where user came from
+  document.getElementById('backBtn').addEventListener('click', function() {
+    if (fromMyEvents) {
+      localStorage.removeItem('fromEventDetail');
+      window.location.href = 'my-events.html';
+    } else if (fromBooking) {
+      localStorage.removeItem('fromEventDetail');
+      window.location.href = 'booking.html';
+    } else if (fromParticipants) {
+      localStorage.removeItem('fromEventDetail');
+      window.location.href = 'participants.html';
+    } else {
+      localStorage.removeItem('fromEventDetail');
+      window.location.href = 'index.html';
+    }
+  });
+
+  // Bottom nav - Consistent with all pages
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function() {
+      const nav = this.dataset.nav;
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      this.classList.add('active');
+      const map = { 
+        'events': 'index.html', 
+        'my-events': 'my-events.html', 
+        'shortlisted': 'shortlisted.html', 
+        'gallery': 'gallery.html', 
+        'orders': 'my-orders.html' 
+      };
+      if (map[nav]) {
+        localStorage.removeItem('fromEventDetail');
+        localStorage.removeItem('fromBooking');
+        window.location.href = map[nav];
+      }
+    });
+  });
+
+  if (!localStorage.getItem('isLoggedIn')) localStorage.setItem('isLoggedIn', 'true');
+
+  console.log('📅 Event Detail page loaded');
+  console.log('📍 Source:', { fromMyEvents, fromEvents, fromBooking, fromParticipants });
+  console.log('📌 Event Type:', isOffline ? 'Offline' : 'Online');
+  console.log('📌 Location Checked:', locationChecked);
+  console.log('📌 Presence Marked:', presenceMarked);
+
+})();
+</script>
+</body>
+</html>

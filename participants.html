@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Parichaya · Participants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      padding: 16px; background: #f5f0ed; transition: background 0.3s;
+    }
+    body.dark-mode {
+      background: #1a1e2a;
+      background-image: radial-gradient(circle at 20% 30%, rgba(40,50,70,0.6) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(30,40,60,0.5) 0%, transparent 50%),
+        linear-gradient(145deg, #1a1e2a 0%, #0f121c 100%);
+    }
+    .phone {
+      width: 390px; max-width: 100%; height: 844px; max-height: 95vh;
+      border-radius: 44px; background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(28px); border: 1px solid rgba(255,255,255,0.5);
+      overflow: hidden; position: relative; box-shadow: 0 40px 80px rgba(0,0,0,0.08);
+      z-index: 1; display: flex; flex-direction: column; padding: 20px 20px 0px;
+    }
+    .phone.dark-phone { background: rgba(20,24,38,0.85); border: 1px solid rgba(255,255,255,0.08); }
+    .phone::before {
+      content: ''; position: absolute; inset: -2px; border-radius: 46px; padding: 2px;
+      background: rgba(255,255,255,0.2); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: 0;
+      animation: borderGlow 6s ease-in-out infinite;
+    }
+    .phone.dark-phone::before { background: rgba(255,255,255,0.04); }
+    @keyframes borderGlow { 0%,100% { opacity: 0.5; } 50% { opacity: 0.9; } }
+    
+    .particles-container {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      overflow: hidden; pointer-events: none; z-index: 1; border-radius: 44px;
+    }
+    .particle {
+      position: absolute; border-radius: 50%; background: rgba(255,215,0,0.10);
+      animation: floatParticle linear infinite;
+    }
+    .particle:nth-child(1) { width: 6px; height: 6px; left: 10%; animation-duration: 8s; }
+    .particle:nth-child(2) { width: 10px; height: 10px; left: 20%; animation-duration: 10s; animation-delay: 1s; }
+    .particle:nth-child(3) { width: 4px; height: 4px; left: 30%; animation-duration: 7s; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 8px; height: 8px; left: 40%; animation-duration: 12s; animation-delay: 0.5s; }
+    .particle:nth-child(5) { width: 5px; height: 5px; left: 50%; animation-duration: 9s; animation-delay: 1.5s; }
+    .particle:nth-child(6) { width: 12px; height: 12px; left: 60%; animation-duration: 11s; animation-delay: 2.5s; }
+    .particle:nth-child(7) { width: 7px; height: 7px; left: 70%; animation-duration: 8s; animation-delay: 0.8s; }
+    .particle:nth-child(8) { width: 9px; height: 9px; left: 80%; animation-duration: 13s; animation-delay: 1.8s; }
+    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-duration: 6s; animation-delay: 3s; }
+    .particle:nth-child(10) { width: 11px; height: 11px; left: 15%; animation-duration: 10s; animation-delay: 2s; }
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; } 90% { opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1) rotate(720deg); opacity: 0; }
+    }
+
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 4px 0 12px; position: relative; z-index: 3;
+      border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 12px;
+    }
+    .phone.dark-phone .top-bar { border-bottom-color: rgba(255,255,255,0.05); }
+    .top-bar .back {
+      font-size: 20px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+      border-radius: 30px; background: rgba(255,255,255,0.3); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2); transition: 0.2s; cursor: pointer;
+    }
+    .phone.dark-phone .top-bar .back { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.06); }
+    .top-bar .title { font-size: 16px; font-weight: 600; color: #2d1f1a; }
+    .phone.dark-phone .top-bar .title { color: #f0f4fa; }
+    .top-bar .title i { margin-right: 6px; color: #e85078; }
+    .phone.dark-phone .top-bar .title i { color: #FFD54F; }
+    .top-bar .badge-count { font-size: 12px; font-weight: 600; color: #e85078; background: rgba(232,80,120,0.12); padding: 4px 12px; border-radius: 20px; }
+    .phone.dark-phone .top-bar .badge-count { color: #FFD54F; background: rgba(255,213,79,0.10); }
+
+    /* ===== FILTER TRIGGER BUTTON ===== */
+    .filter-trigger {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.5); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3); border-radius: 40px;
+      padding: 8px 18px; margin-bottom: 14px; cursor: pointer;
+      transition: 0.25s ease; width: fit-content;
+      font-size: 13px; font-weight: 500; color: #2d1f1a;
+    }
+    .phone.dark-phone .filter-trigger {
+      background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.06);
+      color: #d0d8e8;
+    }
+    .filter-trigger:hover { background: #e85078; color: #fff; border-color: #e85078; }
+    .phone.dark-phone .filter-trigger:hover { background: #FFD54F; color: #1a1e2a; border-color: #FFD54F; }
+    .filter-trigger i { font-size: 14px; }
+    .filter-trigger .filter-count {
+      background: #e85078; color: #fff; border-radius: 50%;
+      width: 20px; height: 20px; display: inline-flex;
+      align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700;
+    }
+    .phone.dark-phone .filter-trigger .filter-count { background: #FFD54F; color: #1a1e2a; }
+
+    /* Shortlist button on top */
+    .shortlist-nav-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #FFD54F, #FFB300);
+      color: #1a1e2a;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-left: auto;
+    }
+    .shortlist-nav-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 16px rgba(255,213,79,0.3);
+    }
+    .phone.dark-phone .shortlist-nav-btn {
+      background: linear-gradient(135deg, #FFD54F, #FFB300);
+      color: #1a1e2a;
+    }
+    .shortlist-nav-btn i { font-size: 14px; }
+    .shortlist-nav-btn .badge {
+      background: #e85078;
+      color: #fff;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .phone.dark-phone .shortlist-nav-btn .badge {
+      background: #e85078;
+      color: #fff;
+    }
+
+    .participant-grid {
+      flex: 1; overflow-y: auto; padding-right: 4px; position: relative; z-index: 3;
+      scrollbar-width: thin; display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 20px 16px; align-content: start; padding-bottom: 8px;
+    }
+    .participant-grid::-webkit-scrollbar { width: 3px; }
+    .participant-grid::-webkit-scrollbar-thumb { background: rgba(232,80,120,0.3); border-radius: 10px; }
+
+    .photo-card {
+      position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 1/1;
+      cursor: pointer; transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s ease;
+      border: 2px solid rgba(255,255,255,0.4); background: #f0e8e3;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    }
+    .phone.dark-phone .photo-card { border-color: rgba(255,255,255,0.08); background: #2a2e3e; }
+    .photo-card:hover { transform: scale(1.03) translateY(-6px); border-color: #e85078; box-shadow: 0 16px 40px rgba(232,80,120,0.18); }
+    .phone.dark-phone .photo-card:hover { border-color: #FFD54F; }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-card:hover img { transform: scale(1.1); }
+
+    .photo-card .shortlist-badge {
+      position: absolute; top: 8px; right: 8px; width: 30px; height: 30px;
+      border-radius: 50%; background: rgba(76,175,80,0.94); color: #fff; font-size: 15px;
+      display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.3); opacity: 0; transform: scale(0.6) rotate(-25deg);
+      transition: 0.35s cubic-bezier(0.34,1.56,0.64,1); box-shadow: 0 4px 14px rgba(76,175,80,0.35);
+      pointer-events: none;
+    }
+    .photo-card .shortlist-badge.show { opacity: 1; transform: scale(1) rotate(0deg); }
+    .photo-card .gender-tag {
+      position: absolute; bottom: 8px; left: 8px; font-size: 11px; font-weight: 600;
+      padding: 3px 12px; border-radius: 30px; background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px); color: #fff; border: 1px solid rgba(255,255,255,0.1);
+    }
+    .photo-card .photo-id {
+      position: absolute; bottom: 8px; right: 8px; font-size: 8px; font-weight: 500;
+      padding: 2px 10px; border-radius: 20px; background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px); color: rgba(255,255,255,0.85);
+    }
+
+    /* ===== PROFESSIONAL MODAL (Participant Detail) ===== */
+    .modal-overlay {
+      position: absolute; inset: 0; z-index: 50;
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(12px);
+      display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+      border-radius: 44px; overflow: hidden;
+    }
+    .modal-overlay.active {
+      opacity: 1; pointer-events: all;
+    }
+    .modal-panel {
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(28px);
+      width: 100%; max-height: 80%; border-radius: 32px 32px 0 0;
+      padding: 24px 24px 30px; transform: translateY(100%);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 -20px 60px rgba(0,0,0,0.15);
+      overflow-y: auto;
+    }
+    .phone.dark-phone .modal-panel {
+      background: rgba(26,30,42,0.96); border: 1px solid rgba(255,255,255,0.05);
+    }
+    .modal-overlay.active .modal-panel {
+      transform: translateY(0);
+    }
+    .modal-handle {
+      width: 40px; height: 4px; border-radius: 4px;
+      background: rgba(0,0,0,0.15); margin: 0 auto 20px;
+    }
+    .phone.dark-phone .modal-handle { background: rgba(255,255,255,0.10); }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; padding-bottom: 12px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .phone.dark-phone .modal-header { border-bottom-color: rgba(255,255,255,0.04); }
+    .modal-header h3 {
+      font-size: 20px; font-weight: 700; color: #2d1f1a;
+    }
+    .phone.dark-phone .modal-header h3 { color: #f0f4fa; }
+    .modal-close {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(0,0,0,0.05); border: none;
+      font-size: 18px; cursor: pointer; transition: 0.2s;
+      display: flex; align-items: center; justify-content: center;
+      color: #4a3a32;
+    }
+    .phone.dark-phone .modal-close { background: rgba(255,255,255,0.05); color: #b0b8c8; }
+    .modal-close:hover { background: #e85078; color: #fff; }
+    .modal-body {
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .modal-profile-row {
+      display: flex; gap: 16px; align-items: center;
+    }
+    .modal-avatar {
+      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #e85078; flex-shrink: 0;
+    }
+    .phone.dark-phone .modal-avatar { border-color: #FFD54F; }
+    .modal-info h4 { font-size: 18px; font-weight: 700; color: #2d1f1a; }
+    .phone.dark-phone .modal-info h4 { color: #f0f4fa; }
+    .modal-info p { font-size: 13px; color: #6a5a52; }
+    .phone.dark-phone .modal-info p { color: #8a9aaa; }
+    .modal-details-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px;
+      background: rgba(0,0,0,0.03); padding: 16px; border-radius: 16px;
+      margin-top: 4px;
+    }
+    .phone.dark-phone .modal-details-grid { background: rgba(255,255,255,0.03); }
+    .modal-detail-item { display: flex; flex-direction: column; }
+    .modal-detail-item label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #8a7a72; }
+    .phone.dark-phone .modal-detail-item label { color: #6a7a8a; }
+    .modal-detail-item span { font-size: 14px; font-weight: 500; color: #2d1f1a; }
+    .phone.dark-phone .modal-detail-item span { color: #f0f4fa; }
+    .modal-actions {
+      display: flex; gap: 12px; margin-top: 12px;
+    }
+    .modal-btn {
+      flex: 1; padding: 12px; border-radius: 30px; border: none;
+      font-weight: 600; font-size: 14px; cursor: pointer;
+      transition: 0.25s ease; display: flex; align-items: center;
+      justify-content: center; gap: 8px;
+    }
+    .modal-btn-primary {
+      background: #e85078; color: #fff;
+    }
+    .modal-btn-primary:hover { background: #d04068; transform: scale(1.02); }
+    .modal-btn-secondary {
+      background: rgba(0,0,0,0.06); color: #4a3a32;
+    }
+    .phone.dark-phone .modal-btn-secondary { background: rgba(255,255,255,0.06); color: #b0b8c8; }
+    .modal-btn-secondary:hover { background: rgba(0,0,0,0.12); }
+    .modal-btn-shortlist {
+      background: #FFD54F; color: #1a1e2a;
+    }
+    .modal-btn-shortlist:hover { background: #FFC107; }
+    .modal-btn-shortlist.active { background: #4CAF50; color: #fff; }
+
+    /* ===== FILTER MODAL ===== */
+    .filter-modal-overlay {
+      position: absolute; inset: 0; z-index: 55;
+      background: rgba(0,0,0,0.4); backdrop-filter: blur(8px);
+      display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+      border-radius: 44px; overflow: hidden;
+    }
+    .filter-modal-overlay.active {
+      opacity: 1; pointer-events: all;
+    }
+    .filter-modal-panel {
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(28px);
+      width: 100%; max-height: 75%; border-radius: 32px 32px 0 0;
+      padding: 24px 24px 30px; transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 -20px 60px rgba(0,0,0,0.12);
+      overflow-y: auto;
+    }
+    .phone.dark-phone .filter-modal-panel {
+      background: rgba(26,30,42,0.97); border: 1px solid rgba(255,255,255,0.05);
+    }
+    .filter-modal-overlay.active .filter-modal-panel {
+      transform: translateY(0);
+    }
+    .filter-modal-handle {
+      width: 40px; height: 4px; border-radius: 4px;
+      background: rgba(0,0,0,0.12); margin: 0 auto 18px;
+    }
+    .phone.dark-phone .filter-modal-handle { background: rgba(255,255,255,0.08); }
+    .filter-modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px; padding-bottom: 12px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .phone.dark-phone .filter-modal-header { border-bottom-color: rgba(255,255,255,0.04); }
+    .filter-modal-header h3 {
+      font-size: 20px; font-weight: 700; color: #2d1f1a;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .phone.dark-phone .filter-modal-header h3 { color: #f0f4fa; }
+    .filter-modal-header h3 i { color: #e85078; }
+    .phone.dark-phone .filter-modal-header h3 i { color: #FFD54F; }
+    .filter-modal-close {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(0,0,0,0.05); border: none;
+      font-size: 18px; cursor: pointer; transition: 0.2s;
+      display: flex; align-items: center; justify-content: center;
+      color: #4a3a32;
+    }
+    .phone.dark-phone .filter-modal-close { background: rgba(255,255,255,0.05); color: #b0b8c8; }
+    .filter-modal-close:hover { background: #e85078; color: #fff; }
+
+    .filter-group {
+      margin-bottom: 20px;
+    }
+    .filter-group label {
+      display: block; font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      color: #8a7a72; margin-bottom: 8px;
+    }
+    .phone.dark-phone .filter-group label { color: #6a7a8a; }
+    .filter-group select {
+      width: 100%; padding: 12px 16px; border-radius: 16px;
+      border: 2px solid rgba(0,0,0,0.06); background: rgba(0,0,0,0.02);
+      font-size: 14px; font-weight: 500; color: #2d1f1a;
+      outline: none; transition: 0.2s; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%238a7a72'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 16px center;
+      background-size: 12px 8px; cursor: pointer;
+    }
+    .phone.dark-phone .filter-group select {
+      background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.06);
+      color: #f0f4fa; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%236a7a8a'/%3E%3C/svg%3E");
+    }
+    .filter-group select:focus {
+      border-color: #e85078; box-shadow: 0 0 0 3px rgba(232,80,120,0.12);
+    }
+    .phone.dark-phone .filter-group select:focus { border-color: #FFD54F; box-shadow: 0 0 0 3px rgba(255,213,79,0.08); }
+    .filter-group select option {
+      background: #fff; color: #1a1e2a;
+    }
+    .phone.dark-phone .filter-group select option {
+      background: #1a1e2a; color: #f0f4fa;
+    }
+
+    .filter-modal-actions {
+      display: flex; gap: 12px; margin-top: 8px;
+      padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    .phone.dark-phone .filter-modal-actions { border-top-color: rgba(255,255,255,0.04); }
+    .filter-modal-btn {
+      flex: 1; padding: 14px; border-radius: 30px; border: none;
+      font-weight: 600; font-size: 14px; cursor: pointer;
+      transition: 0.25s ease; display: flex; align-items: center;
+      justify-content: center; gap: 8px;
+    }
+    .filter-modal-btn-primary {
+      background: #e85078; color: #fff;
+    }
+    .filter-modal-btn-primary:hover { background: #d04068; transform: scale(1.02); }
+    .filter-modal-btn-secondary {
+      background: rgba(0,0,0,0.06); color: #4a3a32;
+    }
+    .phone.dark-phone .filter-modal-btn-secondary { background: rgba(255,255,255,0.06); color: #b0b8c8; }
+    .filter-modal-btn-secondary:hover { background: rgba(0,0,0,0.12); }
+
+    .toast {
+      position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: rgba(0,0,0,0.8); backdrop-filter: blur(20px); color: #fff;
+      padding: 10px 24px; border-radius: 30px; font-size: 13px; font-weight: 500;
+      z-index: 60; opacity: 0; transition: all 0.4s ease; pointer-events: none; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.success { background: rgba(76,175,80,0.92); }
+    .toast.remove { background: rgba(232,80,120,0.92); }
+
+    .bottom-nav {
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 8px 0 12px; background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(28px); border-top: 1px solid rgba(255,255,255,0.3);
+      position: relative; z-index: 3; margin: 0 -20px; padding-left: 20px; padding-right: 20px;
+      flex-shrink: 0;
+    }
+    .phone.dark-phone .bottom-nav { background: rgba(20,24,38,0.7); border-top-color: rgba(255,255,255,0.05); }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 4px 12px; border-radius: 16px; transition: 0.3s ease;
+      cursor: pointer; position: relative; min-width: 48px;
+    }
+    .nav-item .nav-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #8a7a72; }
+    .phone.dark-phone .nav-item .nav-icon { color: #6a7a8a; }
+    .nav-item .nav-label { font-size: 9px; font-weight: 500; color: #8a7a72; }
+    .phone.dark-phone .nav-item .nav-label { color: #6a7a8a; }
+    .nav-item.active .nav-icon { color: #e85078; background: rgba(232,80,120,0.12); transform: scale(1.05); }
+    .phone.dark-phone .nav-item.active .nav-icon { color: #FFD54F; background: rgba(255,213,79,0.10); }
+    .nav-item.active .nav-label { color: #e85078; font-weight: 600; }
+    .phone.dark-phone .nav-item.active .nav-label { color: #FFD54F; }
+    .nav-item.active::after {
+      content: ''; position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      width: 20px; height: 3px; border-radius: 4px; background: linear-gradient(90deg, #e85078, #d04068);
+      animation: slideIn 0.3s ease;
+    }
+    .phone.dark-phone .nav-item.active::after { background: linear-gradient(90deg, #FFD54F, #FF9800); }
+    @keyframes slideIn { from { width: 0; opacity: 0; } to { width: 20px; opacity: 1; } }
+
+    .no-results { grid-column: 1/-1; text-align: center; padding: 40px 20px; color: #6b4f3a; opacity: 0.5; }
+    .no-results i { font-size: 40px; display: block; margin-bottom: 12px; }
+
+    @media (max-width: 420px) {
+      .phone { border-radius: 32px; height: 98vh; max-height: 98vh; padding: 16px 14px 0; }
+      .participant-grid { gap: 16px 12px; }
+      .bottom-nav { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+      .nav-item { min-width: 40px; padding: 2px 8px; }
+      .nav-item .nav-icon { width: 24px; height: 24px; font-size: 16px; }
+      .nav-item .nav-label { font-size: 8px; }
+      .modal-panel, .filter-modal-panel { padding: 20px 16px 24px; max-height: 75%; }
+      .modal-details-grid { grid-template-columns: 1fr; gap: 6px; }
+      .filter-trigger { font-size: 12px; padding: 6px 14px; }
+      .shortlist-nav-btn { font-size: 10px; padding: 4px 10px; }
+      .shortlist-nav-btn .badge { width: 16px; height: 16px; font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone" id="phoneContainer">
+  <div class="particles-container">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="top-bar">
+    <div class="back" id="backBtn"><i class="fas fa-chevron-left"></i></div>
+    <div class="title"><i class="fas fa-users"></i> Participants</div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button class="shortlist-nav-btn" id="shortlistNavBtn">
+        <i class="fas fa-star"></i> Shortlist
+        <span class="badge" id="shortlistBadge">0</span>
+      </button>
+      <span class="badge-count" id="participantCount">8</span>
+    </div>
+  </div>
+
+  <!-- ===== FILTER TRIGGER BUTTON ===== -->
+  <div class="filter-trigger" id="filterTrigger">
+    <i class="fas fa-sliders-h"></i> Filters
+    <span class="filter-count" id="activeFilterCount">0</span>
+  </div>
+
+  <div class="participant-grid" id="participantGrid"></div>
+
+  <!-- ===== PARTICIPANT DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-panel" id="modalPanel">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h3 id="modalName">Participant</h3>
+        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-profile-row">
+          <img class="modal-avatar" id="modalAvatar" src="" alt="avatar" />
+          <div class="modal-info">
+            <h4 id="modalFullName">Name</h4>
+            <p id="modalDesignation">Designation</p>
+            <p style="font-size:12px; color:#8a7a72;" id="modalLocation"><i class="fas fa-map-pin"></i> Location</p>
+          </div>
+        </div>
+        <div class="modal-details-grid">
+          <div class="modal-detail-item">
+            <label>Education</label>
+            <span id="modalEducation">—</span>
+          </div>
+          <div class="modal-detail-item">
+            <label>Age</label>
+            <span id="modalAge">—</span>
+          </div>
+          <div class="modal-detail-item">
+            <label>Gender</label>
+            <span id="modalGender">—</span>
+          </div>
+          <div class="modal-detail-item">
+            <label>Participant ID</label>
+            <span id="modalId">—</span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-btn modal-btn-secondary" id="modalViewProfile">
+            <i class="fas fa-user"></i> Full Profile
+          </button>
+          <button class="modal-btn modal-btn-shortlist" id="modalShortlistBtn">
+            <i class="fas fa-star"></i> <span id="modalShortlistText">Shortlist</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FILTER MODAL ===== -->
+  <div class="filter-modal-overlay" id="filterModalOverlay">
+    <div class="filter-modal-panel" id="filterModalPanel">
+      <div class="filter-modal-handle"></div>
+      <div class="filter-modal-header">
+        <h3><i class="fas fa-sliders-h"></i> Filter Participants</h3>
+        <button class="filter-modal-close" id="filterModalClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="filter-modal-body">
+        <div class="filter-group">
+          <label><i class="fas fa-venus-mars"></i> Gender</label>
+          <select id="filterGender">
+            <option value="all">All Genders</option>
+            <option value="female">👩 Women</option>
+            <option value="male">👨 Men</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label><i class="fas fa-map-marker-alt"></i> City</label>
+          <select id="filterCity">
+            <option value="all">All Cities</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Pune">Pune</option>
+            <option value="Kochi">Kochi</option>
+            <option value="Delhi">Delhi</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label><i class="fas fa-briefcase"></i> Occupation</label>
+          <select id="filterOccupation">
+            <option value="all">All Roles</option>
+            <option value="Software Engineer">Software Engineer</option>
+            <option value="Product Manager">Product Manager</option>
+            <option value="Data Scientist">Data Scientist</option>
+            <option value="Investment Banker">Investment Banker</option>
+            <option value="Tech Lead">Tech Lead</option>
+            <option value="UX Designer">UX Designer</option>
+            <option value="Management Consultant">Management Consultant</option>
+            <option value="Architect">Architect</option>
+          </select>
+        </div>
+        <div class="filter-modal-actions">
+          <button class="filter-modal-btn filter-modal-btn-secondary" id="filterResetBtn">
+            <i class="fas fa-undo"></i> Reset
+          </button>
+          <button class="filter-modal-btn filter-modal-btn-primary" id="filterApplyBtn">
+            <i class="fas fa-check"></i> Apply Filters
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-nav="events"><div class="nav-icon"><i class="fas fa-home"></i></div><span class="nav-label">Home</span></div>
+    <div class="nav-item" data-nav="my-events"><div class="nav-icon"><i class="fas fa-calendar-check"></i></div><span class="nav-label">My Events</span></div>
+    <div class="nav-item" data-nav="shortlisted"><div class="nav-icon"><i class="fas fa-star"></i></div><span class="nav-label">Shortlisted</span></div>
+    <div class="nav-item" data-nav="gallery"><div class="nav-icon"><i class="fas fa-images"></i></div><span class="nav-label">Gallery</span></div>
+    <div class="nav-item" data-nav="orders"><div class="nav-icon"><i class="fas fa-shopping-bag"></i></div><span class="nav-label">My Bookings</span></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const phone = document.getElementById('phoneContainer');
+  const body = document.body;
+  if (localStorage.getItem('darkMode') === 'true') {
+    body.classList.add('dark-mode');
+    phone.classList.add('dark-phone');
+  }
+
+  // ==========================================
+  // DATA
+  // ==========================================
+  const participants = [
+    { id: 'PV001', name: 'Aarav Sharma', gender: 'female', designation: 'Senior Software Engineer · Google', location: 'Hyderabad', education: 'IIT Kharagpur', age: '28', shortlisted: false, img: 'https://i.pravatar.cc/150?img=1' },
+    { id: 'PV002', name: 'Priya Reddy', gender: 'male', designation: 'Product Manager · Amazon', location: 'Bengaluru', education: 'IIM Bangalore', age: '27', shortlisted: true, img: 'https://i.pravatar.cc/150?img=2' },
+    { id: 'PV003', name: 'Vikram Singh', gender: 'female', designation: 'Data Scientist · Microsoft', location: 'Chennai', education: 'BITS Pilani', age: '29', shortlisted: false, img: 'https://i.pravatar.cc/150?img=3' },
+    { id: 'PV004', name: 'Ananya Patel', gender: 'male', designation: 'Investment Banker · Goldman Sachs', location: 'Mumbai', education: 'Harvard Business School', age: '26', shortlisted: false, img: 'https://i.pravatar.cc/150?img=4' },
+    { id: 'PV005', name: 'Rahul Desai', gender: 'female', designation: 'Tech Lead · Uber', location: 'Pune', education: 'Stanford University', age: '30', shortlisted: false, img: 'https://i.pravatar.cc/150?img=5' },
+    { id: 'PV006', name: 'Meera Nair', gender: 'male', designation: 'UX Designer · Adobe', location: 'Kochi', education: 'NIFT Delhi', age: '27', shortlisted: false, img: 'https://i.pravatar.cc/150?img=6' },
+    { id: 'PV007', name: 'Aditya Kumar', gender: 'female', designation: 'Management Consultant · McKinsey', location: 'Delhi', education: 'ISB Hyderabad', age: '28', shortlisted: false, img: 'https://i.pravatar.cc/150?img=7' },
+    { id: 'PV008', name: 'Sneha Rao', gender: 'male', designation: 'Architect · Foster + Partners', location: 'Hyderabad', education: 'CEPT University', age: '26', shortlisted: false, img: 'https://i.pravatar.cc/150?img=8' }
+  ];
+
+  function getOccupation(designation) {
+    return designation.split(' · ')[0] || designation;
+  }
+
+  // ==========================================
+  // SYNC WITH SHORTLISTED STORAGE
+  // ==========================================
+  function syncShortlistedStorage() {
+    const shortlisted = participants.filter(p => p.shortlisted === true);
+    localStorage.setItem('shortlistedParticipants', JSON.stringify(shortlisted));
+    updateShortlistBadge();
+  }
+
+  function updateShortlistBadge() {
+    const shortlisted = participants.filter(p => p.shortlisted === true);
+    document.getElementById('shortlistBadge').textContent = shortlisted.length;
+  }
+
+  // Load shortlisted status from localStorage
+  function loadShortlistedStatus() {
+    try {
+      const stored = localStorage.getItem('shortlistedParticipants');
+      if (stored) {
+        const shortlisted = JSON.parse(stored);
+        shortlisted.forEach(s => {
+          const found = participants.find(p => p.id === s.id);
+          if (found) found.shortlisted = true;
+        });
+      }
+    } catch(e) {}
+    updateShortlistBadge();
+  }
+
+  // ==========================================
+  // RENDER
+  // ==========================================
+  const grid = document.getElementById('participantGrid');
+  let currentParticipant = null;
+  let currentFilters = { gender: 'all', city: 'all', occupation: 'all' };
+
+  function renderCards(filtered) {
+    if (!filtered) filtered = participants;
+    grid.innerHTML = '';
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="no-results"><i class="fas fa-search"></i> No participants match</div>`;
+      return;
+    }
+    filtered.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'photo-card';
+      card.dataset.gender = p.gender;
+      card.dataset.id = p.id;
+      card.dataset.name = p.name;
+      card.dataset.designation = p.designation;
+      card.dataset.location = p.location;
+      card.dataset.education = p.education;
+      card.dataset.age = p.age;
+      card.dataset.shortlisted = p.shortlisted;
+      card.dataset.occupation = getOccupation(p.designation);
+      card.dataset.img = p.img;
+
+      const badgeClass = p.shortlisted ? 'shortlist-badge show' : 'shortlist-badge';
+      const genderEmoji = p.gender === 'female' ? '👩' : '👨';
+
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.name}" />
+        <span class="${badgeClass}">⭐</span>
+        <span class="gender-tag">${genderEmoji}</span>
+        <span class="photo-id">${p.id}</span>
+      `;
+      grid.appendChild(card);
+    });
+    bindCardEvents();
+    updateCounts();
+    updateFilterCount();
+    updateShortlistBadge();
+  }
+
+  // ==========================================
+  // FILTER LOGIC
+  // ==========================================
+  function applyFilters() {
+    const gender = document.getElementById('filterGender').value;
+    const city = document.getElementById('filterCity').value;
+    const occupation = document.getElementById('filterOccupation').value;
+    
+    currentFilters = { gender, city, occupation };
+
+    let filtered = participants.filter(p => {
+      let match = true;
+      if (gender !== 'all' && p.gender !== gender) match = false;
+      if (city !== 'all' && p.location !== city) match = false;
+      if (occupation !== 'all') {
+        const occ = getOccupation(p.designation);
+        if (occ !== occupation) match = false;
+      }
+      return match;
+    });
+    renderCards(filtered);
+    closeFilterModal();
+    showToast('Filters applied!', 'success');
+  }
+
+  function updateFilterCount() {
+    const count = document.getElementById('activeFilterCount');
+    let active = 0;
+    if (currentFilters.gender !== 'all') active++;
+    if (currentFilters.city !== 'all') active++;
+    if (currentFilters.occupation !== 'all') active++;
+    count.textContent = active;
+    count.style.display = active > 0 ? 'inline-flex' : 'none';
+  }
+
+  // ==========================================
+  // FILTER MODAL
+  // ==========================================
+  const filterModalOverlay = document.getElementById('filterModalOverlay');
+  const filterModalClose = document.getElementById('filterModalClose');
+
+  function openFilterModal() {
+    document.getElementById('filterGender').value = currentFilters.gender;
+    document.getElementById('filterCity').value = currentFilters.city;
+    document.getElementById('filterOccupation').value = currentFilters.occupation;
+    filterModalOverlay.classList.add('active');
+  }
+
+  function closeFilterModal() {
+    filterModalOverlay.classList.remove('active');
+  }
+
+  document.getElementById('filterTrigger').addEventListener('click', openFilterModal);
+  filterModalClose.addEventListener('click', closeFilterModal);
+  filterModalOverlay.addEventListener('click', function(e) {
+    if (e.target === this) closeFilterModal();
+  });
+
+  document.getElementById('filterApplyBtn').addEventListener('click', applyFilters);
+  document.getElementById('filterResetBtn').addEventListener('click', function() {
+    document.getElementById('filterGender').value = 'all';
+    document.getElementById('filterCity').value = 'all';
+    document.getElementById('filterOccupation').value = 'all';
+    currentFilters = { gender: 'all', city: 'all', occupation: 'all' };
+    renderCards(participants);
+    closeFilterModal();
+    showToast('Filters reset', 'success');
+  });
+
+  // ==========================================
+  // BIND CARD EVENTS
+  // ==========================================
+  function bindCardEvents() {
+    document.querySelectorAll('.photo-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        const data = {
+          id: this.dataset.id,
+          name: this.dataset.name,
+          designation: this.dataset.designation,
+          location: this.dataset.location,
+          education: this.dataset.education,
+          age: this.dataset.age,
+          gender: this.dataset.gender,
+          img: this.dataset.img || this.querySelector('img').src,
+          shortlisted: this.dataset.shortlisted === 'true'
+        };
+        openModal(data);
+      });
+
+      card.addEventListener('dblclick', function(e) {
+        e.stopPropagation();
+        const name = this.dataset.name;
+        const badge = this.querySelector('.shortlist-badge');
+        const isShortlisted = this.dataset.shortlisted === 'true';
+        
+        if (isShortlisted) {
+          this.dataset.shortlisted = 'false';
+          badge.classList.remove('show');
+          showToast(`❌ Removed ${name} from shortlist`, 'remove');
+        } else {
+          this.dataset.shortlisted = 'true';
+          badge.classList.add('show');
+          showToast(`⭐ ${name} shortlisted!`, 'success');
+        }
+        // Update participant data
+        const id = this.dataset.id;
+        const found = participants.find(p => p.id === id);
+        if (found) found.shortlisted = !isShortlisted;
+        syncShortlistedStorage();
+        updateCounts();
+        updateShortlistBadge();
+      });
+    });
+  }
+
+  // ==========================================
+  // PARTICIPANT MODAL
+  // ==========================================
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalClose = document.getElementById('modalClose');
+
+  function openModal(data) {
+    currentParticipant = data;
+    document.getElementById('modalName').textContent = data.name;
+    document.getElementById('modalFullName').textContent = data.name;
+    document.getElementById('modalAvatar').src = data.img;
+    document.getElementById('modalDesignation').textContent = data.designation;
+    document.getElementById('modalLocation').innerHTML = `<i class="fas fa-map-pin"></i> ${data.location}`;
+    document.getElementById('modalEducation').textContent = data.education || '—';
+    document.getElementById('modalAge').textContent = data.age || '—';
+    document.getElementById('modalGender').textContent = data.gender === 'female' ? '👩 Woman' : '👨 Man';
+    document.getElementById('modalId').textContent = data.id;
+
+    const shortlistBtn = document.getElementById('modalShortlistBtn');
+    const shortlistText = document.getElementById('modalShortlistText');
+    if (data.shortlisted) {
+      shortlistBtn.classList.add('active');
+      shortlistText.textContent = '★ Shortlisted';
+    } else {
+      shortlistBtn.classList.remove('active');
+      shortlistText.textContent = '⭐ Shortlist';
+    }
+
+    modalOverlay.classList.add('active');
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ==========================================
+  // MODAL SHORTLIST TOGGLE
+  // ==========================================
+  document.getElementById('modalShortlistBtn').addEventListener('click', function() {
+    if (!currentParticipant) return;
+    const isShortlisted = currentParticipant.shortlisted;
+    const newStatus = !isShortlisted;
+    currentParticipant.shortlisted = newStatus;
+
+    const main = participants.find(p => p.id === currentParticipant.id);
+    if (main) main.shortlisted = newStatus;
+
+    const btn = this;
+    const text = document.getElementById('modalShortlistText');
+    if (newStatus) {
+      btn.classList.add('active');
+      text.textContent = '★ Shortlisted';
+      showToast(`⭐ ${currentParticipant.name} shortlisted!`, 'success');
+    } else {
+      btn.classList.remove('active');
+      text.textContent = '⭐ Shortlist';
+      showToast(`❌ Removed ${currentParticipant.name} from shortlist`, 'remove');
+    }
+
+    const cards = document.querySelectorAll('.photo-card');
+    cards.forEach(card => {
+      if (card.dataset.id === currentParticipant.id) {
+        card.dataset.shortlisted = String(newStatus);
+        const badge = card.querySelector('.shortlist-badge');
+        if (newStatus) badge.classList.add('show');
+        else badge.classList.remove('show');
+      }
+    });
+    syncShortlistedStorage();
+    updateCounts();
+    updateShortlistBadge();
+  });
+
+  // ==========================================
+  // MODAL VIEW PROFILE
+  // ==========================================
+  document.getElementById('modalViewProfile').addEventListener('click', function() {
+    if (!currentParticipant) return;
+    localStorage.setItem('selectedParticipant', JSON.stringify(currentParticipant));
+    localStorage.setItem('fromParticipants', 'true');
+    localStorage.setItem('fromScreen', 'participants');
+    window.location.href = 'participant-detail.html';
+  });
+
+  // ==========================================
+  // SHORTLIST NAV BUTTON
+  // ==========================================
+  document.getElementById('shortlistNavBtn').addEventListener('click', function() {
+    localStorage.setItem('fromScreen', 'participants');
+    window.location.href = 'shortlisted.html';
+  });
+
+  // ==========================================
+  // TOAST
+  // ==========================================
+  function showToast(message, type = 'success') {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.className = 'toast ' + type;
+    void toast.offsetWidth;
+    toast.classList.add('show');
+    clearTimeout(toast._hideTimeout);
+    toast._hideTimeout = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2000);
+  }
+
+  // ==========================================
+  // COUNTS
+  // ==========================================
+  function updateCounts() {
+    const cards = document.querySelectorAll('.photo-card');
+    document.getElementById('participantCount').textContent = cards.length;
+  }
+
+  // ==========================================
+  // BACK
+  // ==========================================
+  const fromEventDetail = localStorage.getItem('fromEventDetail') === 'true';
+  document.getElementById('backBtn').addEventListener('click', function() {
+    if (fromEventDetail) window.location.href = 'event-detail.html';
+    else window.location.href = 'index.html';
+  });
+
+  // ==========================================
+  // BOTTOM NAV (No active state on Participants page)
+  // ==========================================
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function() {
+      const nav = this.dataset.nav;
+      // Remove active from all items (no active state on this page)
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      
+      if (nav === 'shortlisted') {
+        localStorage.setItem('fromScreen', 'participants');
+        window.location.href = 'shortlisted.html';
+        return;
+      }
+      const map = {
+        'events': 'index.html',
+        'my-events': 'my-events.html',
+        'gallery': 'gallery.html',
+        'orders': 'my-orders.html'
+      };
+      if (map[nav]) {
+        localStorage.setItem('fromScreen', 'participants');
+        window.location.href = map[nav];
+      }
+    });
+  });
+
+  // ==========================================
+  // INIT
+  // ==========================================
+  loadShortlistedStatus();
+  renderCards(participants);
+  if (!localStorage.getItem('isLoggedIn')) localStorage.setItem('isLoggedIn', 'true');
+  console.log('👥 Participants page with shortlist sync');
+})();
+</script>
+</body>
+</html>

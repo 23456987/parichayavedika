@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Parichaya Vedika · My Orders</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center; 
+      align-items: center;
+      padding: 16px;
+      background: #f5f0ed;
+      transition: background 0.3s;
+    }
+
+    body.dark-mode {
+      background: #1a1e2a;
+      background-image: radial-gradient(circle at 20% 30%, rgba(40, 50, 70, 0.6) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(30, 40, 60, 0.5) 0%, transparent 50%),
+        linear-gradient(145deg, #1a1e2a 0%, #0f121c 100%);
+    }
+
+    .phone {
+      width: 390px;
+      max-width: 100%;
+      height: 844px;
+      max-height: 95vh;
+      border-radius: 44px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.08);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 16px 0px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .phone.dark-phone {
+      background: rgba(20, 24, 38, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .phone::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 46px;
+      padding: 2px;
+      background: rgba(255, 255, 255, 0.2);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 0;
+      animation: borderGlow 6s ease-in-out infinite;
+    }
+
+    .phone.dark-phone::before {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.9; }
+    }
+
+    .particles-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 44px;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 215, 0, 0.08);
+      animation: floatParticle linear infinite;
+    }
+    .particle:nth-child(1) { width: 6px; height: 6px; left: 10%; animation-duration: 8s; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 10px; height: 10px; left: 20%; animation-duration: 10s; animation-delay: 1s; }
+    .particle:nth-child(3) { width: 4px; height: 4px; left: 30%; animation-duration: 7s; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 8px; height: 8px; left: 40%; animation-duration: 12s; animation-delay: 0.5s; }
+    .particle:nth-child(5) { width: 5px; height: 5px; left: 50%; animation-duration: 9s; animation-delay: 1.5s; }
+    .particle:nth-child(6) { width: 12px; height: 12px; left: 60%; animation-duration: 11s; animation-delay: 2.5s; }
+    .particle:nth-child(7) { width: 7px; height: 7px; left: 70%; animation-duration: 8s; animation-delay: 0.8s; }
+    .particle:nth-child(8) { width: 9px; height: 9px; left: 80%; animation-duration: 13s; animation-delay: 1.8s; }
+    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-duration: 6s; animation-delay: 3s; }
+    .particle:nth-child(10) { width: 11px; height: 11px; left: 15%; animation-duration: 10s; animation-delay: 2s; }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1) rotate(720deg); opacity: 0; }
+    }
+
+    /* ----- TOP BAR ----- */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0 14px;
+      position: relative;
+      z-index: 3;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 12px;
+    }
+    .phone.dark-phone .top-bar {
+      border-bottom-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .top-bar .back {
+      font-size: 18px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .phone.dark-phone .top-bar .back {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .top-bar .title-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .top-bar .title-section .icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e85078, #d04068);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 16px;
+    }
+    .phone.dark-phone .top-bar .title-section .icon {
+      background: linear-gradient(135deg, #FFD54F, #FF9800);
+    }
+    .top-bar .title-section .title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2d1f1a;
+    }
+    .phone.dark-phone .top-bar .title-section .title {
+      color: #f0f4fa;
+    }
+
+    .top-bar .badge-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e85078;
+      background: rgba(232, 80, 120, 0.12);
+      padding: 4px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .phone.dark-phone .top-bar .badge-count {
+      color: #FFD54F;
+      background: rgba(255, 213, 79, 0.10);
+    }
+    .top-bar .badge-count i {
+      font-size: 10px;
+    }
+
+    /* ----- FILTER TRIGGER ----- */
+    .filter-trigger {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 30px;
+      padding: 8px 18px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      width: fit-content;
+      font-size: 13px;
+      font-weight: 500;
+      color: #2d1f1a;
+    }
+    .phone.dark-phone .filter-trigger {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.06);
+      color: #d0d8e8;
+    }
+    .filter-trigger:hover {
+      background: rgba(232, 80, 120, 0.08);
+      border-color: #e85078;
+    }
+    .phone.dark-phone .filter-trigger:hover {
+      background: rgba(255, 213, 79, 0.05);
+      border-color: #FFD54F;
+    }
+    .filter-trigger i {
+      font-size: 14px;
+    }
+    .filter-trigger .filter-badge {
+      background: #e85078;
+      color: #fff;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .phone.dark-phone .filter-trigger .filter-badge {
+      background: #FFD54F;
+      color: #1a1e2a;
+    }
+    .filter-trigger .filter-label {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+
+    /* ----- ORDER LIST ----- */
+    .order-list {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 2px;
+      position: relative;
+      z-index: 3;
+      scrollbar-width: thin;
+      padding-bottom: 4px;
+    }
+    .order-list::-webkit-scrollbar {
+      width: 3px;
+    }
+    .order-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .order-list::-webkit-scrollbar-thumb {
+      background: rgba(232, 80, 120, 0.3);
+      border-radius: 10px;
+    }
+    .phone.dark-phone .order-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 213, 79, 0.2);
+    }
+
+    /* ----- ORDER CARD ----- */
+    .order-card {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      transition: 0.25s;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      position: relative;
+    }
+    .order-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+    }
+    .phone.dark-phone .order-card {
+      background: rgba(30, 35, 50, 0.6);
+      border-color: rgba(255, 255, 255, 0.05);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    }
+    .phone.dark-phone .order-card:hover {
+      background: rgba(40, 45, 65, 0.7);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .phone.dark-phone .order-header {
+      border-bottom-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .order-info {
+      flex: 1;
+    }
+    .order-info .order-id {
+      font-size: 12px;
+      font-weight: 600;
+      color: #2d1f1a;
+    }
+    .phone.dark-phone .order-info .order-id {
+      color: #f0f4fa;
+    }
+    .order-info .order-date {
+      font-size: 10px;
+      color: #8a7a72;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .phone.dark-phone .order-info .order-date {
+      color: rgba(200, 210, 230, 0.5);
+    }
+
+    .order-status {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .order-status.completed {
+      background: rgba(76, 175, 80, 0.12);
+      color: #4CAF50;
+    }
+    .order-status.pending {
+      background: rgba(255, 152, 0, 0.12);
+      color: #FF9800;
+    }
+    .order-status.cancelled {
+      background: rgba(244, 67, 54, 0.12);
+      color: #F44336;
+    }
+    .phone.dark-phone .order-status.completed { color: #66BB6A; background: rgba(102, 187, 106, 0.15); }
+    .phone.dark-phone .order-status.pending { color: #FFA726; background: rgba(255, 167, 38, 0.15); }
+    .phone.dark-phone .order-status.cancelled { color: #EF5350; background: rgba(239, 83, 80, 0.15); }
+
+    .order-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .order-item .item-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: #2d1f1a;
+    }
+    .phone.dark-phone .order-item .item-name {
+      color: #f0f4fa;
+    }
+    .order-item .item-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e85078;
+    }
+    .phone.dark-phone .order-item .item-price {
+      color: #FFD54F;
+    }
+
+    .order-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .phone.dark-phone .order-total {
+      border-top-color: rgba(255, 255, 255, 0.05);
+    }
+    .order-total .total-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4a3a32;
+    }
+    .phone.dark-phone .order-total .total-label {
+      color: #b0b8c8;
+    }
+    .order-total .total-amount {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2d1f1a;
+    }
+    .phone.dark-phone .order-total .total-amount {
+      color: #f0f4fa;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .phone.dark-phone .order-actions {
+      border-top-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .order-actions .action-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .order-actions .action-btn:hover {
+      transform: scale(1.02);
+    }
+    .order-actions .action-btn:active {
+      transform: scale(0.95);
+    }
+
+    .order-actions .btn-download {
+      background: linear-gradient(135deg, #4CAF50, #43A047);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(76, 175, 80, 0.25);
+    }
+    .phone.dark-phone .order-actions .btn-download {
+      background: linear-gradient(135deg, #66BB6A, #4CAF50);
+      box-shadow: 0 2px 12px rgba(102, 187, 106, 0.15);
+    }
+    .order-actions .btn-download:hover {
+      box-shadow: 0 4px 20px rgba(76, 175, 80, 0.35);
+    }
+
+    .order-actions .btn-view {
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #4a3a32;
+    }
+    .phone.dark-phone .order-actions .btn-view {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.06);
+      color: #b0b8c8;
+    }
+    .order-actions .btn-view:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .phone.dark-phone .order-actions .btn-view:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .order-actions .btn-reorder {
+      background: linear-gradient(135deg, #e85078, #d04068);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(232, 80, 120, 0.25);
+    }
+    .phone.dark-phone .order-actions .btn-reorder {
+      background: linear-gradient(135deg, #FFD54F, #FF9800);
+      color: #1a1e2a;
+      box-shadow: 0 2px 12px rgba(255, 213, 79, 0.15);
+    }
+
+    /* ----- EMPTY STATE ----- */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      flex: 1;
+    }
+    .empty-state .empty-icon {
+      font-size: 64px;
+      color: rgba(232, 80, 120, 0.2);
+      margin-bottom: 16px;
+    }
+    .phone.dark-phone .empty-state .empty-icon {
+      color: rgba(255, 213, 79, 0.15);
+    }
+    .empty-state .empty-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2d1f1a;
+      margin-bottom: 8px;
+    }
+    .phone.dark-phone .empty-state .empty-title {
+      color: #f0f4fa;
+    }
+    .empty-state .empty-sub {
+      font-size: 13px;
+      color: #8a7a72;
+      max-width: 260px;
+    }
+    .phone.dark-phone .empty-state .empty-sub {
+      color: #8a9aaa;
+    }
+
+    /* Toast */
+    .toast {
+      position: absolute;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(20px);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 10;
+      opacity: 0;
+      transition: all 0.4s ease;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast.success {
+      background: rgba(76, 175, 80, 0.9);
+    }
+    .toast.info {
+      background: rgba(33, 150, 243, 0.9);
+    }
+    .phone.dark-phone .toast {
+      background: rgba(30, 35, 50, 0.9);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+    .phone.dark-phone .toast.success {
+      background: rgba(102, 187, 106, 0.9);
+      color: #1a1e2a;
+    }
+    .phone.dark-phone .toast.info {
+      background: rgba(100, 181, 246, 0.9);
+      color: #1a1e2a;
+    }
+
+    /* ===== FILTER MODAL ===== */
+    .filter-modal-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 55;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      border-radius: 44px;
+      overflow: hidden;
+    }
+    .filter-modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .filter-modal-panel {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(28px);
+      width: 100%;
+      max-height: 75%;
+      border-radius: 32px 32px 0 0;
+      padding: 24px 24px 30px;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.12);
+      overflow-y: auto;
+    }
+    .phone.dark-phone .filter-modal-panel {
+      background: rgba(26, 30, 42, 0.97);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .filter-modal-overlay.active .filter-modal-panel {
+      transform: translateY(0);
+    }
+    .filter-modal-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.12);
+      margin: 0 auto 18px;
+    }
+    .phone.dark-phone .filter-modal-handle {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .filter-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .phone.dark-phone .filter-modal-header {
+      border-bottom-color: rgba(255, 255, 255, 0.04);
+    }
+    .filter-modal-header h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2d1f1a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .phone.dark-phone .filter-modal-header h3 {
+      color: #f0f4fa;
+    }
+    .filter-modal-header h3 i {
+      color: #e85078;
+    }
+    .phone.dark-phone .filter-modal-header h3 i {
+      color: #FFD54F;
+    }
+    .filter-modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.05);
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4a3a32;
+    }
+    .phone.dark-phone .filter-modal-close {
+      background: rgba(255, 255, 255, 0.05);
+      color: #b0b8c8;
+    }
+    .filter-modal-close:hover {
+      background: #e85078;
+      color: #fff;
+    }
+
+    .filter-group {
+      margin-bottom: 20px;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #8a7a72;
+      margin-bottom: 8px;
+    }
+    .phone.dark-phone .filter-group label {
+      color: #6a7a8a;
+    }
+    .filter-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-option {
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      background: rgba(0, 0, 0, 0.04);
+      border: 2px solid transparent;
+      color: #4a3a32;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .phone.dark-phone .filter-option {
+      background: rgba(255, 255, 255, 0.04);
+      color: #b0b8c8;
+    }
+    .filter-option:hover {
+      background: rgba(232, 80, 120, 0.06);
+    }
+    .phone.dark-phone .filter-option:hover {
+      background: rgba(255, 213, 79, 0.06);
+    }
+    .filter-option.active {
+      background: rgba(232, 80, 120, 0.12);
+      border-color: #e85078;
+      color: #e85078;
+    }
+    .phone.dark-phone .filter-option.active {
+      background: rgba(255, 213, 79, 0.12);
+      border-color: #FFD54F;
+      color: #FFD54F;
+    }
+
+    .filter-modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .phone.dark-phone .filter-modal-actions {
+      border-top-color: rgba(255, 255, 255, 0.04);
+    }
+    .filter-modal-btn {
+      flex: 1;
+      padding: 14px;
+      border-radius: 30px;
+      border: none;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .filter-modal-btn-primary {
+      background: #e85078;
+      color: #fff;
+    }
+    .filter-modal-btn-primary:hover {
+      background: #d04068;
+      transform: scale(1.02);
+    }
+    .filter-modal-btn-secondary {
+      background: rgba(0, 0, 0, 0.06);
+      color: #4a3a32;
+    }
+    .phone.dark-phone .filter-modal-btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: #b0b8c8;
+    }
+    .filter-modal-btn-secondary:hover {
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    /* ----- BOTTOM NAV ----- */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 0 10px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      z-index: 3;
+      margin: 0 -16px;
+      padding-left: 16px;
+      padding-right: 16px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .phone.dark-phone .bottom-nav {
+      background: rgba(20, 24, 38, 0.7);
+      border-top-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 4px 10px;
+      border-radius: 16px;
+      transition: 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      min-width: 44px;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-item .nav-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      transition: 0.3s ease;
+      font-size: 16px;
+      color: #8a7a72;
+    }
+    .phone.dark-phone .nav-item .nav-icon {
+      color: #6a7a8a;
+    }
+
+    .nav-item .nav-label {
+      font-size: 8px;
+      font-weight: 500;
+      color: #8a7a72;
+      letter-spacing: 0.3px;
+      transition: 0.3s ease;
+    }
+    .phone.dark-phone .nav-item .nav-label {
+      color: #6a7a8a;
+    }
+
+    .nav-item.active .nav-icon {
+      color: #e85078;
+      background: rgba(232, 80, 120, 0.12);
+      transform: scale(1.05);
+    }
+    .phone.dark-phone .nav-item.active .nav-icon {
+      color: #FFD54F;
+      background: rgba(255, 213, 79, 0.10);
+    }
+
+    .nav-item.active .nav-label {
+      color: #e85078;
+      font-weight: 600;
+    }
+    .phone.dark-phone .nav-item.active .nav-label {
+      color: #FFD54F;
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 3px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #e85078, #d04068);
+      animation: slideIn 0.3s ease;
+    }
+    .phone.dark-phone .nav-item.active::after {
+      background: linear-gradient(90deg, #FFD54F, #FF9800);
+    }
+
+    @keyframes slideIn {
+      from { width: 0; opacity: 0; }
+      to { width: 18px; opacity: 1; }
+    }
+
+    /* responsive */
+    @media (max-width: 420px) {
+      .phone { border-radius: 32px; height: 98vh; max-height: 98vh; padding: 12px 12px 0; }
+      .particles-container { border-radius: 32px; }
+      .phone::before { border-radius: 34px; }
+      .bottom-nav { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+      .nav-item { min-width: 36px; padding: 2px 6px; }
+      .nav-item .nav-icon { width: 20px; height: 20px; font-size: 14px; }
+      .nav-item .nav-label { font-size: 7px; }
+      .top-bar .title-section .title { font-size: 16px; }
+      .top-bar .title-section .icon { width: 28px; height: 28px; font-size: 14px; }
+      .order-item .item-name { font-size: 12px; }
+      .order-item .item-price { font-size: 12px; }
+      .order-total .total-amount { font-size: 14px; }
+      .filter-option { font-size: 12px; padding: 6px 12px; }
+    }
+    @media (max-height: 700px) {
+      .phone { padding: 10px 10px 0; }
+      .top-bar { padding: 4px 0 10px; margin-bottom: 8px; }
+      .order-card { padding: 10px 12px; margin-bottom: 8px; }
+      .order-header { margin-bottom: 6px; padding-bottom: 6px; }
+      .order-details { gap: 4px; margin-bottom: 8px; }
+      .order-actions { margin-top: 6px; padding-top: 6px; }
+      .order-actions .action-btn { padding: 6px 10px; font-size: 10px; }
+      .bottom-nav { padding: 4px 0 6px; }
+      .nav-item .nav-icon { width: 18px; height: 18px; font-size: 12px; }
+      .nav-item .nav-label { font-size: 7px; }
+      .toast { font-size: 11px; padding: 6px 16px; bottom: 80px; }
+      .filter-modal-panel { padding: 16px 16px 20px; }
+      .filter-group { margin-bottom: 12px; }
+      .filter-modal-actions { padding-top: 10px; margin-top: 4px; }
+      .filter-modal-btn { padding: 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone" id="phoneContainer">
+
+  <div class="particles-container">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Filter Modal -->
+  <div class="filter-modal-overlay" id="filterModalOverlay">
+    <div class="filter-modal-panel" id="filterModalPanel">
+      <div class="filter-modal-handle"></div>
+      <div class="filter-modal-header">
+        <h3><i class="fas fa-sliders-h"></i> Filter Orders</h3>
+        <button class="filter-modal-close" id="filterModalClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="filter-modal-body">
+        <div class="filter-group">
+          <label><i class="fas fa-tag"></i> Order Status</label>
+          <div class="filter-options" id="filterOptions">
+            <span class="filter-option active" data-filter="all">All Orders</span>
+            <span class="filter-option" data-filter="completed">✅ Completed</span>
+            <span class="filter-option" data-filter="pending">⏳ Pending</span>
+            <span class="filter-option" data-filter="cancelled">❌ Cancelled</span>
+          </div>
+        </div>
+        <div class="filter-modal-actions">
+          <button class="filter-modal-btn filter-modal-btn-secondary" id="filterResetBtn">
+            <i class="fas fa-undo"></i> Reset
+          </button>
+          <button class="filter-modal-btn filter-modal-btn-primary" id="filterApplyBtn">
+            <i class="fas fa-check"></i> Apply
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="back" id="backBtn">
+      <i class="fas fa-chevron-left"></i>
+    </div>
+    <div class="title-section">
+      <div class="icon"><i class="fas fa-shopping-bag"></i></div>
+      <span class="title">My Bookings</span>
+    </div>
+    <span class="badge-count">
+      <i class="fas fa-file-invoice"></i>
+      <span id="orderCount">4</span>
+    </span>
+  </div>
+
+  <!-- FILTER TRIGGER -->
+  <div class="filter-trigger" id="filterTrigger">
+    <i class="fas fa-sliders-h"></i>
+    <span class="filter-label" id="filterLabel">All Orders</span>
+    <span class="filter-badge" id="filterBadge">0</span>
+  </div>
+
+  <!-- ORDER LIST -->
+  <div class="order-list" id="orderList">
+    <!-- Orders will be rendered by JavaScript -->
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <div class="nav-item" data-nav="events">
+      <div class="nav-icon"><i class="fas fa-home"></i></div>
+      <span class="nav-label">Home</span>
+    </div>
+    <div class="nav-item" data-nav="my-events">
+      <div class="nav-icon"><i class="fas fa-calendar-check"></i></div>
+      <span class="nav-label">My Events</span>
+    </div>
+    <div class="nav-item" data-nav="shortlisted">
+      <div class="nav-icon"><i class="fas fa-star"></i></div>
+      <span class="nav-label">Shortlisted</span>
+    </div>
+    <div class="nav-item" data-nav="gallery">
+      <div class="nav-icon"><i class="fas fa-images"></i></div>
+      <span class="nav-label">Gallery</span>
+    </div>
+    <div class="nav-item active" data-nav="orders">
+      <div class="nav-icon"><i class="fas fa-shopping-bag"></i></div>
+      <span class="nav-label">My Bookings</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    const phone = document.getElementById('phoneContainer');
+    const body = document.body;
+    let darkMode = localStorage.getItem('darkMode') === 'true';
+
+    if (darkMode) {
+      body.classList.add('dark-mode');
+      phone.classList.add('dark-phone');
+    }
+
+    // ==========================================
+    // ORDER DATA
+    // ==========================================
+    const orderData = [
+      {
+        id: 'ORD-2026-001',
+        date: '15 Jul 2026',
+        status: 'completed',
+        items: [
+          { name: '📋 Parichaya Vedika - Online Event', price: '₹499' },
+          { name: '📋 Contact Unlock - Premium Pack', price: '₹299' }
+        ],
+        total: '₹798'
+      },
+      {
+        id: 'ORD-2026-002',
+        date: '10 Jul 2026',
+        status: 'completed',
+        items: [
+          { name: '📋 Parichaya Vedika - Offline Event (Chennai)', price: '₹799' },
+          { name: '📋 Profile Boost - Premium', price: '₹199' }
+        ],
+        total: '₹998'
+      },
+      {
+        id: 'ORD-2026-003',
+        date: '05 Jul 2026',
+        status: 'pending',
+        items: [
+          { name: '📋 Parichaya Vedika - Online Event (Mumbai)', price: '₹499' },
+          { name: '📋 Contact Unlock - Basic', price: '₹149' }
+        ],
+        total: '₹648'
+      },
+      {
+        id: 'ORD-2026-004',
+        date: '28 Jun 2026',
+        status: 'cancelled',
+        items: [
+          { name: '📋 Parichaya Vedika - Offline Event (Delhi)', price: '₹799' },
+          { name: '📋 Profile Verification', price: '₹99' }
+        ],
+        total: '₹898'
+      }
+    ];
+
+    let currentFilter = 'all';
+    let filteredOrders = [...orderData];
+
+    // ==========================================
+    // RENDER ORDERS
+    // ==========================================
+    const orderList = document.getElementById('orderList');
+
+    function renderOrders() {
+      orderList.innerHTML = '';
+      
+      if (filteredOrders.length === 0) {
+        orderList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-inbox"></i></div>
+            <div class="empty-title">No Orders Found</div>
+            <div class="empty-sub">Try changing your filter settings to see more orders.</div>
+          </div>
+        `;
+        return;
+      }
+
+      filteredOrders.forEach(order => {
+        const card = document.createElement('div');
+        card.className = 'order-card';
+        card.dataset.status = order.status;
+        
+        const statusMap = {
+          'completed': '✅ Completed',
+          'pending': '⏳ Pending',
+          'cancelled': '❌ Cancelled'
+        };
+        
+        const statusClass = order.status;
+        
+        let itemsHtml = '';
+        order.items.forEach(item => {
+          itemsHtml += `
+            <div class="order-item">
+              <span class="item-name">${item.name}</span>
+              <span class="item-price">${item.price}</span>
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="order-header">
+            <div class="order-info">
+              <div class="order-id">#${order.id}</div>
+              <div class="order-date"><i class="far fa-calendar-alt"></i> ${order.date}</div>
+            </div>
+            <span class="order-status ${statusClass}">${statusMap[order.status]}</span>
+          </div>
+          <div class="order-details">
+            ${itemsHtml}
+          </div>
+          <div class="order-total">
+            <span class="total-label">Total Amount</span>
+            <span class="total-amount">${order.total}</span>
+          </div>
+          <div class="order-actions">
+            <button class="action-btn btn-download" data-order="${order.id}">
+              <i class="fas fa-download"></i> Invoice
+            </button>
+            <button class="action-btn btn-view" data-order="${order.id}">
+              <i class="fas fa-eye"></i> View
+            </button>
+            <button class="action-btn btn-reorder" data-order="${order.id}">
+              <i class="fas fa-redo"></i> Reorder
+            </button>
+          </div>
+        `;
+        
+        orderList.appendChild(card);
+      });
+
+      // Update count
+      document.getElementById('orderCount').textContent = filteredOrders.length;
+      
+      // Re-bind action events
+      bindActionEvents();
+    }
+
+    // ==========================================
+    // BIND ACTION EVENTS
+    // ==========================================
+    function bindActionEvents() {
+      document.querySelectorAll('.btn-download').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const orderId = this.dataset.order;
+          showToast(`📄 Downloading invoice for ${orderId}...`, 'success');
+          setTimeout(() => {
+            showToast(`✅ Invoice ${orderId} downloaded!`, 'success');
+          }, 1500);
+        });
+      });
+
+      document.querySelectorAll('.btn-view').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const orderId = this.dataset.order;
+          showToast(`👁️ Viewing order ${orderId}...`, 'info');
+        });
+      });
+
+      document.querySelectorAll('.btn-reorder').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const orderId = this.dataset.order;
+          showToast(`🔄 Reordering items from ${orderId}...`, 'success');
+        });
+      });
+
+      document.querySelectorAll('.order-card').forEach(card => {
+        card.addEventListener('click', function(e) {
+          if (e.target.closest('.action-btn')) return;
+          const orderId = this.querySelector('.order-id').textContent;
+          showToast(`📋 Viewing ${orderId} details...`, 'info');
+        });
+      });
+    }
+
+    // ==========================================
+    // FILTER LOGIC
+    // ==========================================
+    function applyFilter(filter) {
+      currentFilter = filter;
+      
+      if (filter === 'all') {
+        filteredOrders = [...orderData];
+        document.getElementById('filterLabel').textContent = 'All Orders';
+      } else {
+        filteredOrders = orderData.filter(order => order.status === filter);
+        const statusMap = {
+          'completed': 'Completed',
+          'pending': 'Pending',
+          'cancelled': 'Cancelled'
+        };
+        document.getElementById('filterLabel').textContent = statusMap[filter] || filter;
+      }
+      
+      // Update filter badge
+      const badge = document.getElementById('filterBadge');
+      const hasFilter = filter !== 'all';
+      badge.textContent = hasFilter ? filteredOrders.length : '0';
+      badge.style.display = hasFilter ? 'inline-flex' : 'none';
+      
+      renderOrders();
+      closeFilterModal();
+    }
+
+    // ==========================================
+    // FILTER MODAL
+    // ==========================================
+    const filterModalOverlay = document.getElementById('filterModalOverlay');
+    const filterModalClose = document.getElementById('filterModalClose');
+
+    function openFilterModal() {
+      // Sync selected filter in modal
+      document.querySelectorAll('.filter-option').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.filter === currentFilter);
+      });
+      filterModalOverlay.classList.add('active');
+    }
+
+    function closeFilterModal() {
+      filterModalOverlay.classList.remove('active');
+    }
+
+    document.getElementById('filterTrigger').addEventListener('click', openFilterModal);
+    filterModalClose.addEventListener('click', closeFilterModal);
+    filterModalOverlay.addEventListener('click', function(e) {
+      if (e.target === this) closeFilterModal();
+    });
+
+    // Filter options in modal
+    document.querySelectorAll('.filter-option').forEach(option => {
+      option.addEventListener('click', function() {
+        document.querySelectorAll('.filter-option').forEach(o => o.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Apply filter
+    document.getElementById('filterApplyBtn').addEventListener('click', function() {
+      const selected = document.querySelector('.filter-option.active');
+      if (selected) {
+        applyFilter(selected.dataset.filter);
+      }
+    });
+
+    // Reset filter
+    document.getElementById('filterResetBtn').addEventListener('click', function() {
+      document.querySelectorAll('.filter-option').forEach(o => o.classList.remove('active'));
+      document.querySelector('.filter-option[data-filter="all"]').classList.add('active');
+      applyFilter('all');
+    });
+
+    // ==========================================
+    // TOAST FUNCTION
+    // ==========================================
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = 'toast ' + type;
+      void toast.offsetWidth;
+      toast.classList.add('show');
+      clearTimeout(toast._hideTimeout);
+      toast._hideTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // ==========================================
+    // BACK BUTTON
+    // ==========================================
+    document.getElementById('backBtn').addEventListener('click', function() {
+      const fromScreen = localStorage.getItem('fromScreen');
+      if (fromScreen === 'profile') {
+        window.location.href = 'profile.html';
+      } else {
+        window.location.href = 'index.html';
+      }
+    });
+
+    // ==========================================
+    // BOTTOM NAV
+    // ==========================================
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const nav = this.dataset.nav;
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        this.classList.add('active');
+        if (nav === 'orders') return;
+        
+        const map = {
+          'events': 'index.html',
+          'my-events': 'my-events.html',
+          'shortlisted': 'shortlisted.html',
+          'gallery': 'gallery.html'
+        };
+        if (map[nav]) {
+          localStorage.setItem('fromScreen', 'orders');
+          window.location.href = map[nav];
+        }
+      });
+    });
+
+    // ==========================================
+    // INIT
+    // ==========================================
+    applyFilter('all');
+
+  })();
+</script>
+
+</body>
+</html>

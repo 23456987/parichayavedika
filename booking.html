@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Parichaya Vedika · Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body {
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      padding: 16px; background: #f5f0ed; transition: background 0.3s;
+    }
+    body.dark-mode { background: #1a1e2a; }
+    .phone {
+      width: 390px; max-width: 100%; height: 844px; max-height: 95vh;
+      border-radius: 44px; background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(28px); border: 1px solid rgba(255,255,255,0.5);
+      overflow: hidden; position: relative; box-shadow: 0 40px 80px rgba(0,0,0,0.08);
+      z-index: 1; display: flex; flex-direction: column; padding: 20px 20px 0px;
+    }
+    .phone.dark-phone { background: rgba(20,24,38,0.85); border: 1px solid rgba(255,255,255,0.08); }
+    
+    .phone::before {
+      content: ''; position: absolute; inset: -2px; border-radius: 46px; padding: 2px;
+      background: rgba(255,255,255,0.2); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: 0;
+      animation: borderGlow 6s ease-in-out infinite;
+    }
+    .phone.dark-phone::before { background: rgba(255,255,255,0.04); }
+    @keyframes borderGlow { 0%,100% { opacity: 0.5; } 50% { opacity: 0.9; } }
+    
+    .particles-container {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      overflow: hidden; pointer-events: none; z-index: 1; border-radius: 44px;
+    }
+    .particle {
+      position: absolute; border-radius: 50%; background: rgba(255,215,0,0.10);
+      animation: floatParticle linear infinite;
+    }
+    .particle:nth-child(1) { width: 6px; height: 6px; left: 10%; animation-duration: 8s; }
+    .particle:nth-child(2) { width: 10px; height: 10px; left: 20%; animation-duration: 10s; animation-delay: 1s; }
+    .particle:nth-child(3) { width: 4px; height: 4px; left: 30%; animation-duration: 7s; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 8px; height: 8px; left: 40%; animation-duration: 12s; animation-delay: 0.5s; }
+    .particle:nth-child(5) { width: 5px; height: 5px; left: 50%; animation-duration: 9s; animation-delay: 1.5s; }
+    .particle:nth-child(6) { width: 12px; height: 12px; left: 60%; animation-duration: 11s; animation-delay: 2.5s; }
+    .particle:nth-child(7) { width: 7px; height: 7px; left: 70%; animation-duration: 8s; animation-delay: 0.8s; }
+    .particle:nth-child(8) { width: 9px; height: 9px; left: 80%; animation-duration: 13s; animation-delay: 1.8s; }
+    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-duration: 6s; animation-delay: 3s; }
+    .particle:nth-child(10) { width: 11px; height: 11px; left: 15%; animation-duration: 10s; animation-delay: 2s; }
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; } 90% { opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1) rotate(720deg); opacity: 0; }
+    }
+
+    .top-bar {
+      display: flex; align-items: center; gap: 12px; padding: 4px 0 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 12px;
+      position: relative; z-index: 3;
+    }
+    .phone.dark-phone .top-bar { border-bottom-color: rgba(255,255,255,0.05); }
+    .top-bar .back {
+      width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+      border-radius: 30px; background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2); cursor: pointer; transition: 0.2s;
+      font-size: 18px; color: #4a3a32;
+    }
+    .top-bar .back:hover { transform: scale(1.05); background: rgba(255,255,255,0.5); }
+    .phone.dark-phone .top-bar .back { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.06); color: #b0b8c8; }
+    .phone.dark-phone .top-bar .back:hover { background: rgba(255,255,255,0.1); }
+    .top-bar .title { font-size: 18px; font-weight: 700; color: #2d1f1a; flex: 1; }
+    .phone.dark-phone .top-bar .title { color: #f0f4fa; }
+    .top-bar .title i { color: #e85078; margin-right: 8px; }
+    .phone.dark-phone .top-bar .title i { color: #FFD54F; }
+    .top-bar .step-badge {
+      font-size: 11px; font-weight: 600; color: #e85078;
+      background: rgba(232,80,120,0.12); padding: 4px 14px; border-radius: 20px;
+    }
+    .phone.dark-phone .top-bar .step-badge { color: #FFD54F; background: rgba(255,213,79,0.10); }
+
+    .scroll-content { 
+      flex: 1; overflow-y: auto; padding-right: 4px; 
+      position: relative; z-index: 3;
+      scrollbar-width: thin; 
+    }
+    .scroll-content::-webkit-scrollbar { width: 3px; }
+    .scroll-content::-webkit-scrollbar-thumb { background: rgba(232,80,120,0.3); border-radius: 10px; }
+
+    .booking-summary {
+      background: rgba(255,255,255,0.4); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 16px;
+      padding: 16px 18px; margin-bottom: 16px;
+    }
+    .phone.dark-phone .booking-summary { background: rgba(30,35,50,0.4); border-color: rgba(255,255,255,0.05); }
+    .booking-summary .event-name { font-size: 16px; font-weight: 700; color: #2d1f1a; }
+    .phone.dark-phone .booking-summary .event-name { color: #f0f4fa; }
+    .booking-summary .event-meta { font-size: 13px; color: #6b4f3a; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .phone.dark-phone .booking-summary .event-meta { color: rgba(200,210,230,0.5); }
+    .booking-summary .event-meta i { color: #e85078; width: 16px; }
+    .phone.dark-phone .booking-summary .event-meta i { color: #FFD54F; }
+
+    .booking-summary .event-badge {
+      display: inline-block; padding: 2px 12px; border-radius: 20px;
+      font-size: 10px; font-weight: 600; margin-top: 6px;
+      background: rgba(232,80,120,0.12); color: #e85078;
+    }
+    .phone.dark-phone .booking-summary .event-badge { background: rgba(255,213,79,0.10); color: #FFD54F; }
+
+    .payment-options { margin-bottom: 16px; }
+    .payment-options h3 { font-size: 14px; font-weight: 700; color: #2d1f1a; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .phone.dark-phone .payment-options h3 { color: #f0f4fa; }
+    .payment-options h3 i { color: #e85078; }
+    .phone.dark-phone .payment-options h3 i { color: #FFD54F; }
+
+    .payment-option {
+      display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+      background: rgba(255,255,255,0.3); backdrop-filter: blur(8px);
+      border: 2px solid rgba(255,255,255,0.2); border-radius: 14px;
+      margin-bottom: 8px; cursor: pointer; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .phone.dark-phone .payment-option { background: rgba(30,35,50,0.3); border-color: rgba(255,255,255,0.05); }
+    .payment-option:hover { transform: translateX(4px); }
+    .payment-option.active { border-color: #e85078; background: rgba(232,80,120,0.06); transform: scale(1.01); }
+    .phone.dark-phone .payment-option.active { border-color: #FFD54F; background: rgba(255,213,79,0.06); }
+    .payment-option .icon { 
+      width: 40px; height: 40px; border-radius: 12px; 
+      display: flex; align-items: center; justify-content: center; 
+      font-size: 20px; background: rgba(255,255,255,0.5);
+      flex-shrink: 0;
+    }
+    .phone.dark-phone .payment-option .icon { background: rgba(255,255,255,0.05); }
+    .payment-option .info { flex: 1; }
+    .payment-option .info .name { font-weight: 600; color: #2d1f1a; font-size: 14px; }
+    .phone.dark-phone .payment-option .info .name { color: #f0f4fa; }
+    .payment-option .info .desc { font-size: 11px; color: #6b4f3a; }
+    .phone.dark-phone .payment-option .info .desc { color: rgba(200,210,230,0.5); }
+    .payment-option .radio { 
+      width: 22px; height: 22px; border-radius: 50%; 
+      border: 2px solid #ddd; display: flex; align-items: center; justify-content: center; 
+      transition: 0.3s; flex-shrink: 0;
+    }
+    .payment-option.active .radio { border-color: #e85078; }
+    .phone.dark-phone .payment-option.active .radio { border-color: #FFD54F; }
+    .payment-option .radio::after { 
+      content: ''; width: 12px; height: 12px; border-radius: 50%; 
+      background: #e85078; transform: scale(0); transition: 0.3s; 
+    }
+    .phone.dark-phone .payment-option .radio::after { background: #FFD54F; }
+    .payment-option.active .radio::after { transform: scale(1); }
+
+    .price-breakdown {
+      background: rgba(255,255,255,0.3); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 16px;
+      padding: 16px 18px; margin-bottom: 16px;
+    }
+    .phone.dark-phone .price-breakdown { background: rgba(30,35,50,0.3); border-color: rgba(255,255,255,0.05); }
+    .price-breakdown .row { 
+      display: flex; justify-content: space-between; padding: 6px 0; 
+      font-size: 14px; color: #4a3a32;
+    }
+    .phone.dark-phone .price-breakdown .row { color: rgba(200,210,230,0.7); }
+    .price-breakdown .row.total { 
+      border-top: 1px solid rgba(0,0,0,0.05); margin-top: 6px; 
+      padding-top: 10px; font-weight: 700; font-size: 16px; color: #2d1f1a;
+    }
+    .phone.dark-phone .price-breakdown .row.total { border-top-color: rgba(255,255,255,0.05); color: #f0f4fa; }
+    .price-breakdown .row.total .amount { color: #e85078; }
+    .phone.dark-phone .price-breakdown .row.total .amount { color: #FFD54F; }
+
+    .btn-confirm {
+      width: 100%; padding: 14px; border-radius: 40px; font-size: 16px; font-weight: 700;
+      background: linear-gradient(135deg, #e85078, #d04068); color: #fff;
+      border: none; cursor: pointer; transition: 0.3s;
+      box-shadow: 0 4px 24px rgba(232,80,120,0.25);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-bottom: 4px;
+    }
+    .btn-confirm:hover { transform: scale(1.02); box-shadow: 0 8px 32px rgba(232,80,120,0.35); }
+    .btn-confirm:active { transform: scale(0.98); }
+    .phone.dark-phone .btn-confirm { background: linear-gradient(135deg, #FFD54F, #FF9800); color: #1a1e2a; }
+
+    .secure-badge {
+      text-align: center; font-size: 11px; color: #8a7a72; padding: 8px 0 12px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .phone.dark-phone .secure-badge { color: rgba(200,210,230,0.4); }
+    .secure-badge i { color: #4CAF50; }
+
+    .bottom-nav {
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 8px 0 12px; background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border-top: 1px solid rgba(255,255,255,0.3);
+      position: relative; z-index: 3; margin: 0 -20px;
+      padding-left: 20px; padding-right: 20px;
+      transition: background 0.3s, border-color 0.3s;
+      flex-shrink: 0;
+    }
+    .phone.dark-phone .bottom-nav { background: rgba(20,24,38,0.7); border-top-color: rgba(255,255,255,0.05); }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 4px 12px; border-radius: 16px; transition: 0.3s ease;
+      cursor: pointer; position: relative; min-width: 48px;
+    }
+    .nav-item .nav-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #8a7a72; }
+    .phone.dark-phone .nav-item .nav-icon { color: #6a7a8a; }
+    .nav-item .nav-label { font-size: 9px; font-weight: 500; color: #8a7a72; }
+    .phone.dark-phone .nav-item .nav-label { color: #6a7a8a; }
+    .nav-item.active .nav-icon { color: #e85078; background: rgba(232,80,120,0.12); transform: scale(1.05); }
+    .phone.dark-phone .nav-item.active .nav-icon { color: #FFD54F; background: rgba(255,213,79,0.10); }
+    .nav-item.active .nav-label { color: #e85078; font-weight: 600; }
+    .phone.dark-phone .nav-item.active .nav-label { color: #FFD54F; }
+    .nav-item.active::after {
+      content: ''; position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      width: 20px; height: 3px; border-radius: 4px;
+      background: linear-gradient(90deg, #e85078, #d04068);
+      animation: slideIn 0.3s ease;
+    }
+    .phone.dark-phone .nav-item.active::after { background: linear-gradient(90deg, #FFD54F, #FF9800); }
+    @keyframes slideIn { from { width: 0; opacity: 0; } to { width: 20px; opacity: 1; } }
+
+    @media (max-width: 420px) {
+      .phone { border-radius: 32px; height: 98vh; max-height: 98vh; padding: 16px 14px 0; }
+      .bottom-nav { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+      .nav-item { min-width: 40px; padding: 2px 8px; }
+      .nav-item .nav-icon { width: 24px; height: 24px; font-size: 16px; }
+      .nav-item .nav-label { font-size: 8px; }
+    }
+  </style>
+</head>
+<body>
+<div class="phone" id="phoneContainer">
+  <div class="particles-container">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="top-bar">
+    <div class="back" id="backBtn"><i class="fas fa-chevron-left"></i></div>
+    <div class="title"><i class="fas fa-ticket-alt"></i>Confirm Booking</div>
+    <span class="step-badge">Step 2 of 2</span>
+  </div>
+
+  <div class="scroll-content">
+    <div class="booking-summary">
+      <div class="event-name" id="eventName">Parichaya Vedika · June 2026</div>
+      <div class="event-meta" id="eventMeta">
+        <span><i class="far fa-calendar-alt"></i> 20 Jun 2026</span>
+        <span><i class="far fa-clock"></i> 6:00 PM IST</span>
+        <span><i class="fas fa-map-pin"></i> Online · Zoom</span>
+      </div>
+      <span class="event-badge"><i class="fas fa-ticket"></i> 1 Ticket</span>
+    </div>
+
+    <div class="payment-options">
+      <h3><i class="fas fa-credit-card"></i> Select Payment Method</h3>
+      <div class="payment-option active" data-method="card">
+        <div class="icon"><i class="fas fa-credit-card" style="color:#e85078;"></i></div>
+        <div class="info"><div class="name">Credit / Debit Card</div><div class="desc">Pay securely with card</div></div>
+        <div class="radio"></div>
+      </div>
+      <div class="payment-option" data-method="upi">
+        <div class="icon"><i class="fas fa-mobile-alt" style="color:#4CAF50;"></i></div>
+        <div class="info"><div class="name">UPI</div><div class="desc">Google Pay, PhonePe, Paytm</div></div>
+        <div class="radio"></div>
+      </div>
+      <div class="payment-option" data-method="netbanking">
+        <div class="icon"><i class="fas fa-university" style="color:#2196F3;"></i></div>
+        <div class="info"><div class="name">Net Banking</div><div class="desc">All major banks</div></div>
+        <div class="radio"></div>
+      </div>
+    </div>
+
+    <div class="price-breakdown">
+      <div class="row"><span>Ticket Price</span><span id="ticketPrice">₹499</span></div>
+      <div class="row"><span>Service Fee</span><span>₹50</span></div>
+      <div class="row"><span>GST (18%)</span><span id="gstAmount">₹90</span></div>
+      <div class="row total"><span>Total Amount</span><span class="amount" id="totalAmount">₹639</span></div>
+    </div>
+
+    <button class="btn-confirm" id="confirmBtn"><i class="fas fa-lock"></i> Pay & Confirm</button>
+    <div class="secure-badge"><i class="fas fa-shield-alt"></i> Secured by Razorpay</div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-nav="events"><div class="nav-icon"><i class="fas fa-home"></i></div><span class="nav-label">Home</span></div>
+    <div class="nav-item" data-nav="my-events"><div class="nav-icon"><i class="fas fa-calendar-check"></i></div><span class="nav-label">My Events</span></div>
+    <div class="nav-item" data-nav="shortlisted"><div class="nav-icon"><i class="fas fa-star"></i></div><span class="nav-label">Shortlisted</span></div>
+    <div class="nav-item" data-nav="gallery"><div class="nav-icon"><i class="fas fa-images"></i></div><span class="nav-label">Gallery</span></div>
+    <div class="nav-item" data-nav="orders"><div class="nav-icon"><i class="fas fa-shopping-bag"></i></div><span class="nav-label">My Bookings</span></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const phone = document.getElementById('phoneContainer');
+  const body = document.body;
+  if (localStorage.getItem('darkMode') === 'true') { body.classList.add('dark-mode'); phone.classList.add('dark-phone'); }
+
+  // Get event data from localStorage
+  let eventData = null;
+  let eventId = null;
+  try {
+    const stored = localStorage.getItem('selectedEvent');
+    if (stored) { 
+      eventData = JSON.parse(stored); 
+      eventId = localStorage.getItem('selectedEventId') || '1';
+    }
+  } catch(e) {}
+
+  // Fallback data
+  const fallbackData = {
+    id: '1',
+    title: 'Parichaya Vedika · June 2026',
+    date: '20 Jun 2026',
+    time: '6:00 PM IST',
+    venue: 'Online · Zoom',
+    fee: '₹499'
+  };
+
+  const data = eventData || fallbackData;
+  const id = eventId || '1';
+  
+  const fee = parseInt(data.fee?.replace(/[₹,]/g, '') || '499');
+  const gst = Math.round(fee * 0.18);
+  const total = fee + 50 + gst;
+
+  document.getElementById('eventName').textContent = data.title || 'Event';
+  document.getElementById('eventMeta').innerHTML = `
+    <span><i class="far fa-calendar-alt"></i> ${data.date || 'TBD'}</span>
+    <span><i class="far fa-clock"></i> ${data.time || 'TBD'}</span>
+    <span><i class="fas fa-map-pin"></i> ${data.venue || 'TBD'}</span>
+  `;
+  document.getElementById('ticketPrice').textContent = `₹${fee}`;
+  document.getElementById('gstAmount').textContent = `₹${gst}`;
+  document.getElementById('totalAmount').textContent = `₹${total}`;
+
+  // Payment method selection
+  document.querySelectorAll('.payment-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+      document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // ==========================================
+  // BACK BUTTON - Goes back to where user came from
+  // ==========================================
+  document.getElementById('backBtn').addEventListener('click', function() {
+    // Check where user came from
+    const fromEvents = localStorage.getItem('fromEvents') === 'true';
+    const fromMyEvents = localStorage.getItem('fromMyEvents') === 'true';
+    const fromEventDetail = localStorage.getItem('fromEventDetail') === 'true';
+    
+    console.log('🔙 Back from booking. Source:', { fromEvents, fromMyEvents, fromEventDetail });
+    
+    // Priority: Go back to the page user came from
+    if (fromMyEvents) {
+      // Came from My Events page
+      localStorage.removeItem('fromBooking');
+      window.location.href = 'my-events.html';
+    } else if (fromEventDetail) {
+      // Came from Event Detail page
+      localStorage.removeItem('fromBooking');
+      window.location.href = 'event-detail.html';
+    } else if (fromEvents) {
+      // Came from Events page (index)
+      localStorage.removeItem('fromBooking');
+      window.location.href = 'index.html';
+    } else {
+      // Default fallback
+      localStorage.removeItem('fromBooking');
+      window.location.href = 'index.html';
+    }
+  });
+
+  // ==========================================
+  // CONFIRM BUTTON
+  // ==========================================
+  document.getElementById('confirmBtn').addEventListener('click', function() {
+    const method = document.querySelector('.payment-option.active')?.dataset.method || 'card';
+    const methodNames = {
+      'card': 'Credit/Debit Card',
+      'upi': 'UPI',
+      'netbanking': 'Net Banking'
+    };
+    
+    if (confirm(`Pay ₹${total} via ${methodNames[method] || 'card'}?`)) {
+      // Store booking
+      localStorage.setItem(`event_booked_${id}`, 'true');
+      localStorage.setItem('isBooked', 'true');
+      localStorage.setItem('bookingStatus', 'confirmed');
+      
+      // Clear booking flags
+      localStorage.removeItem('fromEvents');
+      localStorage.removeItem('fromMyEvents');
+      localStorage.removeItem('fromEventDetail');
+      
+      // Store that we came from booking
+      localStorage.setItem('fromBooking', 'true');
+      
+      // Navigate to confirmation
+      window.location.href = 'booking-confirmation.html';
+    }
+  });
+
+  // ==========================================
+  // BOTTOM NAV
+  // ==========================================
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function() {
+      const nav = this.dataset.nav;
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      this.classList.add('active');
+      if (nav === 'orders' || nav === 'gallery' || nav === 'shortlisted' || nav === 'my-events') {
+        const map = {
+          'events': 'index.html',
+          'my-events': 'my-events.html',
+          'shortlisted': 'shortlisted.html',
+          'gallery': 'gallery.html',
+          'orders': 'my-orders.html'
+        };
+        if (map[nav]) {
+          localStorage.removeItem('fromBooking');
+          window.location.href = map[nav];
+        }
+      }
+    });
+  });
+
+  if (!localStorage.getItem('isLoggedIn')) localStorage.setItem('isLoggedIn', 'true');
+
+  console.log('📋 Booking page loaded');
+  console.log('📌 Event:', data.title);
+})();
+</script>
+</body>
+</html>

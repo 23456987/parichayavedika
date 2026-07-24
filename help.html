@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Parichaya Vedika · Help</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      background: #f2f4f8;
+      transition: background 0.3s;
+    }
+
+    body.dark-mode {
+      background: #12141c;
+    }
+
+    /* ----- PHONE SHELL ----- */
+    .phone {
+      width: 390px;
+      max-width: 100%;
+      height: 844px;
+      max-height: 96vh;
+      border-radius: 48px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 20px 0;
+      position: relative;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .phone.dark-phone {
+      background: rgba(18, 22, 36, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ----- PARTICLES (subtle) ----- */
+    .particles-container {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      border-radius: 48px;
+      z-index: 1;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(232, 80, 120, 0.05);
+      animation: floatParticle linear infinite;
+    }
+    .particle:nth-child(1) { width: 10px; height: 10px; left: 10%; animation-duration: 16s; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 16px; height: 16px; left: 25%; animation-duration: 20s; animation-delay: 1s; background: rgba(255, 215, 0, 0.04); }
+    .particle:nth-child(3) { width: 8px; height: 8px; left: 40%; animation-duration: 14s; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 12px; height: 12px; left: 55%; animation-duration: 18s; animation-delay: 0.5s; background: rgba(255, 215, 0, 0.03); }
+    .particle:nth-child(5) { width: 6px; height: 6px; left: 70%; animation-duration: 15s; animation-delay: 1.5s; }
+    .particle:nth-child(6) { width: 14px; height: 14px; left: 85%; animation-duration: 22s; animation-delay: 2.5s; background: rgba(232, 80, 120, 0.03); }
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) scale(0.3) rotate(0deg); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1) rotate(720deg); opacity: 0; }
+    }
+
+    /* ----- TOP BAR ----- */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      margin-bottom: 18px;
+      gap: 12px;
+      position: relative;
+      z-index: 3;
+    }
+    .phone.dark-phone .top-bar {
+      border-bottom-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .top-bar .back {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 18px;
+      color: #1f2937;
+      cursor: pointer;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+    .phone.dark-phone .top-bar .back {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.06);
+      color: #d0d8e8;
+    }
+    .top-bar .back:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .top-bar .title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1f2e;
+      letter-spacing: -0.3px;
+    }
+    .phone.dark-phone .top-bar .title {
+      color: #f0f4fa;
+    }
+    .top-bar .title i {
+      margin-right: 8px;
+      color: #e85078;
+    }
+    .phone.dark-phone .top-bar .title i {
+      color: #FFD54F;
+    }
+
+    /* ----- CONTENT AREA ----- */
+    .help-content {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      position: relative;
+      z-index: 3;
+    }
+    .help-content::-webkit-scrollbar {
+      width: 3px;
+    }
+    .help-content::-webkit-scrollbar-thumb {
+      background: rgba(232, 80, 120, 0.2);
+      border-radius: 20px;
+    }
+
+    /* ----- SEARCH BOX ----- */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(8px);
+      border-radius: 40px;
+      padding: 0 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: 0.25s ease;
+      margin-bottom: 20px;
+    }
+    .phone.dark-phone .search-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+    .search-box:focus-within {
+      border-color: #e85078;
+      box-shadow: 0 0 0 4px rgba(232, 80, 120, 0.06);
+    }
+    .phone.dark-phone .search-box:focus-within {
+      border-color: #FFD54F;
+      box-shadow: 0 0 0 4px rgba(255, 213, 79, 0.04);
+    }
+    .search-box i {
+      color: #8a9aa8;
+      font-size: 16px;
+      opacity: 0.5;
+    }
+    .phone.dark-phone .search-box i {
+      color: #5a6a7a;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 14px 16px;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 15px;
+      font-weight: 500;
+      color: #1a1f2e;
+    }
+    .phone.dark-phone .search-box input {
+      color: #d0d8e8;
+    }
+    .search-box input::placeholder {
+      color: #8a9aa8;
+      opacity: 0.5;
+      font-weight: 400;
+    }
+
+    /* ----- QUICK CONTACT (BIG CARDS) ----- */
+    .quick-contact {
+      margin-bottom: 24px;
+    }
+    .quick-contact .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #6b7a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .phone.dark-phone .quick-contact .section-label {
+      color: rgba(200, 210, 230, 0.3);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px 12px;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      text-align: center;
+    }
+    .phone.dark-phone .contact-card {
+      background: rgba(30, 36, 52, 0.45);
+      border-color: rgba(255, 255, 255, 0.04);
+    }
+    .contact-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    }
+    .phone.dark-phone .contact-card:hover {
+      background: rgba(40, 46, 66, 0.6);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+    .contact-card:active {
+      transform: scale(0.94);
+    }
+
+    .contact-card .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+    .contact-card .icon-box.email { background: linear-gradient(135deg, #2196F3, #0D47A1); }
+    .contact-card .icon-box.whatsapp { background: linear-gradient(135deg, #25D366, #075E54); }
+    .contact-card .icon-box.phone { background: linear-gradient(135deg, #4CAF50, #1B5E20); }
+
+    .contact-card .label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1a1f2e;
+    }
+    .phone.dark-phone .contact-card .label {
+      color: #f0f4fa;
+    }
+    .contact-card .value {
+      font-size: 10px;
+      color: #6b7a8a;
+      font-weight: 500;
+      word-break: break-all;
+    }
+    .phone.dark-phone .contact-card .value {
+      color: rgba(200, 210, 230, 0.4);
+    }
+
+    /* ----- FAQ SECTION ----- */
+    .faq-section .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #6b7a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .phone.dark-phone .faq-section .section-label {
+      color: rgba(200, 210, 230, 0.3);
+    }
+
+    .faq-item {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      transition: 0.2s ease;
+    }
+    .phone.dark-phone .faq-item {
+      background: rgba(30, 36, 52, 0.45);
+      border-color: rgba(255, 255, 255, 0.04);
+    }
+    .faq-item .question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: 0.2s;
+      user-select: none;
+    }
+    .faq-item .question:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .phone.dark-phone .faq-item .question:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .faq-item .question .q-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1f2e;
+    }
+    .phone.dark-phone .faq-item .question .q-text {
+      color: #d0d8e8;
+    }
+    .faq-item .question .q-icon {
+      color: #8a9aa8;
+      transition: 0.3s ease;
+      font-size: 14px;
+    }
+    .faq-item .question .q-icon.open {
+      transform: rotate(180deg);
+    }
+    .faq-item .answer {
+      padding: 0 18px 18px;
+      font-size: 13px;
+      color: #4a5a6a;
+      line-height: 1.7;
+      display: none;
+    }
+    .phone.dark-phone .faq-item .answer {
+      color: rgba(200, 210, 230, 0.6);
+    }
+    .faq-item .answer.open {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----- BOTTOM NAV ----- */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0 14px;
+      background: rgba(255, 255, 255, 0.50);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      margin: 0 -20px;
+      padding-left: 20px;
+      padding-right: 20px;
+      transition: background 0.3s, border-color 0.3s;
+      margin-top: auto;
+      position: relative;
+      z-index: 3;
+    }
+    .phone.dark-phone .bottom-nav {
+      background: rgba(18, 22, 36, 0.50);
+      border-top-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px 10px;
+      border-radius: 16px;
+      transition: 0.3s ease;
+      cursor: pointer;
+      min-width: 44px;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+    }
+
+    .nav-item .nav-icon {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      transition: 0.3s ease;
+      font-size: 20px;
+      color: #8a9aa8;
+    }
+    .phone.dark-phone .nav-item .nav-icon {
+      color: #5a6a7a;
+    }
+
+    .nav-item .nav-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #8a9aa8;
+      letter-spacing: 0.3px;
+      transition: 0.3s ease;
+    }
+    .phone.dark-phone .nav-item .nav-label {
+      color: #5a6a7a;
+    }
+
+    .nav-item.active .nav-icon {
+      color: #e85078;
+      background: rgba(232, 80, 120, 0.08);
+    }
+    .phone.dark-phone .nav-item.active .nav-icon {
+      color: #FFD54F;
+      background: rgba(255, 213, 79, 0.06);
+    }
+
+    .nav-item.active .nav-label {
+      color: #e85078;
+      font-weight: 700;
+    }
+    .phone.dark-phone .nav-item.active .nav-label {
+      color: #FFD54F;
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 3px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #e85078, #d04068);
+      animation: slideIn 0.3s ease;
+    }
+    .phone.dark-phone .nav-item.active::after {
+      background: linear-gradient(90deg, #FFD54F, #FF9800);
+    }
+
+    @keyframes slideIn {
+      from { width: 0; opacity: 0; }
+      to { width: 22px; opacity: 1; }
+    }
+
+    /* ----- TOAST ----- */
+    .toast {
+      position: absolute;
+      bottom: 110px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(24px);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 10;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .phone.dark-phone .toast {
+      background: rgba(18, 22, 36, 0.85);
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 420px) {
+      .phone {
+        border-radius: 32px;
+        height: 98vh;
+        max-height: 98vh;
+        padding: 16px 14px 0;
+      }
+      .bottom-nav {
+        margin: 0 -14px;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .nav-item {
+        min-width: 36px;
+        padding: 2px 6px;
+      }
+      .nav-item .nav-icon {
+        width: 26px;
+        height: 26px;
+        font-size: 17px;
+      }
+      .nav-item .nav-label {
+        font-size: 8px;
+      }
+      .contact-grid {
+        gap: 8px;
+      }
+      .contact-card {
+        padding: 14px 8px;
+      }
+      .contact-card .icon-box {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+      }
+      .contact-card .label {
+        font-size: 11px;
+      }
+      .contact-card .value {
+        font-size: 9px;
+      }
+      .top-bar .title {
+        font-size: 17px;
+      }
+      .top-bar .back {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+      }
+      .search-box input {
+        font-size: 14px;
+        padding: 12px 14px;
+      }
+    }
+
+    @media (max-height: 700px) {
+      .phone {
+        padding: 12px 12px 0;
+      }
+      .top-bar {
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+      .search-box {
+        margin-bottom: 14px;
+      }
+      .search-box input {
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+      .contact-card {
+        padding: 12px 8px;
+      }
+      .contact-card .icon-box {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+        border-radius: 12px;
+      }
+      .contact-card .label {
+        font-size: 10px;
+      }
+      .contact-card .value {
+        font-size: 8px;
+      }
+      .faq-item .question {
+        padding: 10px 14px;
+      }
+      .faq-item .answer {
+        padding: 0 14px 12px;
+        font-size: 12px;
+      }
+      .bottom-nav {
+        padding: 6px 0 10px;
+      }
+      .nav-item .nav-icon {
+        width: 24px;
+        height: 24px;
+        font-size: 15px;
+      }
+      .nav-item .nav-label {
+        font-size: 7px;
+      }
+      .toast {
+        font-size: 12px;
+        padding: 10px 20px;
+        bottom: 85px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone" id="phoneContainer">
+  <!-- Particles -->
+  <div class="particles-container">
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="back" id="backBtn"><i class="fas fa-chevron-left"></i></div>
+    <div class="title"><i class="fas fa-question-circle"></i> Help & Support</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="help-content">
+    <!-- Search -->
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search FAQs..." id="searchInput" />
+    </div>
+
+    <!-- Quick Contact — 3 column grid -->
+    <div class="quick-contact">
+      <div class="section-label">📞 Quick Contact</div>
+      <div class="contact-grid">
+        <div class="contact-card" onclick="showToast('📧 support@parichaya.com')">
+          <div class="icon-box email"><i class="fas fa-envelope"></i></div>
+          <span class="label">Email</span>
+          <span class="value">support@</span>
+        </div>
+        <div class="contact-card" onclick="showToast('💬 +91 98765 43210')">
+          <div class="icon-box whatsapp"><i class="fab fa-whatsapp"></i></div>
+          <span class="label">WhatsApp</span>
+          <span class="value">+91 98765</span>
+        </div>
+        <div class="contact-card" onclick="showToast('📞 +91 98765 43210')">
+          <div class="icon-box phone"><i class="fas fa-phone"></i></div>
+          <span class="label">Call</span>
+          <span class="value">+91 98765</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <div class="section-label">❓ Frequently Asked</div>
+
+      <div class="faq-item">
+        <div class="question" onclick="toggleFAQ(this)">
+          <span class="q-text">How do I create a profile?</span>
+          <span class="q-icon"><i class="fas fa-chevron-down"></i></span>
+        </div>
+        <div class="answer">Tap "Register" on the welcome screen. Fill in your details, upload a photo, and complete your profile. You can edit it anytime from the Profile section.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="question" onclick="toggleFAQ(this)">
+          <span class="q-text">How do I find matches?</span>
+          <span class="q-icon"><i class="fas fa-chevron-down"></i></span>
+        </div>
+        <div class="answer">Browse participants in the "People" tab. Shortlist profiles you like. When both sides show interest, it becomes a match in your "Matches" section.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="question" onclick="toggleFAQ(this)">
+          <span class="q-text">How do I contact someone?</span>
+          <span class="q-icon"><i class="fas fa-chevron-down"></i></span>
+        </div>
+        <div class="answer">Once matched, tap "Connect" on their profile or in Matches. This opens a chat where you can start messaging them directly.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="question" onclick="toggleFAQ(this)">
+          <span class="q-text">What events are available?</span>
+          <span class="q-icon"><i class="fas fa-chevron-down"></i></span>
+        </div>
+        <div class="answer">We host both online (video meetups) and offline (in-person) events. Both are great opportunities to connect with potential matches in a comfortable setting.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="question" onclick="toggleFAQ(this)">
+          <span class="q-text">Is my data secure?</span>
+          <span class="q-icon"><i class="fas fa-chevron-down"></i></span>
+        </div>
+        <div class="answer">Absolutely. All personal data is encrypted and stored securely. You control your privacy settings in the Profile → Privacy section.</div>
+      </div>
+    </div>
+
+    <div style="height: 12px;"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <div class="nav-item" data-nav="events">
+      <div class="nav-icon"><i class="fas fa-home"></i></div>
+      <span class="nav-label">Home</span>
+    </div>
+    <div class="nav-item" data-nav="participants">
+      <div class="nav-icon"><i class="fas fa-users"></i></div>
+      <span class="nav-label">People</span>
+    </div>
+    <div class="nav-item" data-nav="matches">
+      <div class="nav-icon"><i class="fas fa-heart"></i></div>
+      <span class="nav-label">Matches</span>
+    </div>
+    <div class="nav-item" data-nav="chats">
+      <div class="nav-icon"><i class="fas fa-comment-dots"></i></div>
+      <span class="nav-label">Chats</span>
+    </div>
+    <div class="nav-item active" data-nav="profile">
+      <div class="nav-icon"><i class="fas fa-user"></i></div>
+      <span class="nav-label">Profile</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const phone = document.getElementById('phoneContainer');
+    const body = document.body;
+
+    // Dark mode from localStorage
+    const darkMode = localStorage.getItem('darkMode') === 'true';
+    if (darkMode) {
+      body.classList.add('dark-mode');
+      phone.classList.add('dark-phone');
+    }
+
+    // Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = 'toast';
+      void toast.offsetWidth;
+      toast.classList.add('show');
+      clearTimeout(toast._hideTimeout);
+      toast._hideTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+    window.showToast = showToast;
+
+    // Toggle FAQ
+    window.toggleFAQ = function(element) {
+      const answer = element.nextElementSibling;
+      const icon = element.querySelector('.q-icon');
+      answer.classList.toggle('open');
+      icon.classList.toggle('open');
+    };
+
+    // Back button
+    document.getElementById('backBtn').addEventListener('click', function() {
+      window.location.href = 'profile.html';
+    });
+
+    // Search filter
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const query = this.value.toLowerCase().trim();
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const text = item.querySelector('.q-text').textContent.toLowerCase();
+        const answer = item.querySelector('.answer').textContent.toLowerCase();
+        if (text.includes(query) || answer.includes(query)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+
+    // Bottom nav navigation
+    const navMap = {
+      'events': 'index.html',
+      'participants': 'participants.html',
+      'matches': 'matches.html',
+      'chats': 'chats.html',
+      'profile': 'profile.html'
+    };
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const nav = this.dataset.nav;
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        this.classList.add('active');
+
+        if (nav !== 'profile') {
+          const target = navMap[nav];
+          if (target) {
+            window.location.href = target;
+          }
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>

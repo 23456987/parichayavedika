@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Parichaya Vedika · Events</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body {
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      padding: 16px; background: #f5f0ed; transition: background 0.5s;
+    }
+    body.dark-mode { background: #1a1e2a; }
+    .phone {
+      width: 390px; max-width: 100%; height: 844px; max-height: 95vh;
+      border-radius: 44px; background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(28px); border: 1px solid rgba(255,255,255,0.5);
+      overflow: hidden; position: relative; box-shadow: 0 40px 80px rgba(0,0,0,0.08);
+      z-index: 1; display: flex; flex-direction: column; padding: 20px 20px 0px;
+    }
+    .phone.dark-phone { background: rgba(20,24,38,0.85); border: 1px solid rgba(255,255,255,0.08); }
+    .phone::before {
+      content: ''; position: absolute; inset: -2px; border-radius: 46px; padding: 2px;
+      background: rgba(255,255,255,0.2); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: 0;
+      animation: borderGlow 6s ease-in-out infinite;
+    }
+    .phone.dark-phone::before { background: rgba(255,255,255,0.04); }
+    @keyframes borderGlow { 0%,100% { opacity: 0.5; } 50% { opacity: 0.9; } }
+    
+    .particles-container {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      overflow: hidden; pointer-events: none; z-index: 1; border-radius: 44px;
+    }
+    .particle {
+      position: absolute; border-radius: 50%; background: rgba(255,215,0,0.10);
+      animation: floatParticle linear infinite;
+    }
+    .particle:nth-child(1) { width: 6px; height: 6px; left: 10%; animation-duration: 8s; }
+    .particle:nth-child(2) { width: 10px; height: 10px; left: 20%; animation-duration: 10s; animation-delay: 1s; }
+    .particle:nth-child(3) { width: 4px; height: 4px; left: 30%; animation-duration: 7s; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 8px; height: 8px; left: 40%; animation-duration: 12s; animation-delay: 0.5s; }
+    .particle:nth-child(5) { width: 5px; height: 5px; left: 50%; animation-duration: 9s; animation-delay: 1.5s; }
+    .particle:nth-child(6) { width: 12px; height: 12px; left: 60%; animation-duration: 11s; animation-delay: 2.5s; }
+    .particle:nth-child(7) { width: 7px; height: 7px; left: 70%; animation-duration: 8s; animation-delay: 0.8s; }
+    .particle:nth-child(8) { width: 9px; height: 9px; left: 80%; animation-duration: 13s; animation-delay: 1.8s; }
+    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-duration: 6s; animation-delay: 3s; }
+    .particle:nth-child(10) { width: 11px; height: 11px; left: 15%; animation-duration: 10s; animation-delay: 2s; }
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; } 90% { opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1) rotate(720deg); opacity: 0; }
+    }
+
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; position: relative; z-index: 3; }
+    .page-title h1 { font-size: 24px; font-weight: 800; color: #2d1f1a; }
+    .phone.dark-phone .page-title h1 { color: #f0f4fa; }
+    .page-title p { font-size: 13px; color: #6b4f3a; font-weight: 400; }
+    .phone.dark-phone .page-title p { color: rgba(200,210,230,0.5); }
+    .my-events-btn {
+      padding: 8px 16px; border-radius: 30px; background: linear-gradient(135deg, #e85078, #d04068);
+      color: #fff; border: none; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: 0.3s; box-shadow: 0 4px 16px rgba(232,80,120,0.15);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .my-events-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,80,120,0.25); }
+    .phone.dark-phone .my-events-btn { background: linear-gradient(135deg, #FFD54F, #FFB300); color: #1a1e2a; }
+
+    .filter-tabs {
+      display: flex; gap: 10px; margin: 8px 0 14px; position: relative; z-index: 3;
+      overflow-x: auto; padding: 4px 0 8px 0; scrollbar-width: none;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+    .filter-tab {
+      padding: 8px 20px; border-radius: 40px; font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,0.4); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2); color: #4a3a32;
+      white-space: nowrap; transition: 0.25s ease; cursor: pointer;
+    }
+    .phone.dark-phone .filter-tab { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.06); color: #b0b8c8; }
+    .filter-tab.active { background: #e85078; color: #fff; border-color: #e85078; box-shadow: 0 6px 20px rgba(232,80,120,0.25); transform: scale(1.02); }
+    .phone.dark-phone .filter-tab.active { background: #FFD54F; color: #1a1e2a; border-color: #FFD54F; }
+
+    .event-list { flex: 1; overflow-y: auto; position: relative; z-index: 3; margin: 0 -4px; padding-right: 4px; padding-bottom: 4px; scrollbar-width: thin; }
+    .event-list::-webkit-scrollbar { width: 3px; }
+    .event-list::-webkit-scrollbar-thumb { background: rgba(232,80,120,0.3); border-radius: 10px; }
+
+    .event-card {
+      background: rgba(255,255,255,0.6); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.3); border-radius: 20px;
+      overflow: hidden; margin-bottom: 14px; transition: 0.3s; box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+      cursor: pointer;
+    }
+    .event-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+    .phone.dark-phone .event-card { background: rgba(30,35,50,0.6); border-color: rgba(255,255,255,0.06); }
+    .event-card .event-img { 
+      width: 100%; height: 150px; object-fit: cover; display: block; 
+      background: linear-gradient(135deg, #f0e8e3, #e8ddd6);
+      transition: transform 0.6s ease;
+    }
+    .event-card:hover .event-img { transform: scale(1.02); }
+    .phone.dark-phone .event-card .event-img { 
+      background: linear-gradient(135deg, #2a2e3e, #1a1e2e);
+      filter: brightness(0.85);
+    }
+    .event-card .card-body { padding: 16px 18px 16px; }
+    .event-card .badge {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 4px 14px;
+      border-radius: 30px; background: linear-gradient(135deg, #e85078, #d04068);
+      color: #fff; margin-bottom: 8px; pointer-events: none;
+    }
+    .phone.dark-phone .event-card .badge { background: linear-gradient(135deg, #FFD54F, #FFB300); color: #1a1e2a; }
+    .event-card .badge.online { background: linear-gradient(135deg, #4CAF50, #388E3C); }
+    .event-card .badge.offline { background: linear-gradient(135deg, #FF9800, #E65100); }
+    .event-card .event-title { font-size: 17px; font-weight: 700; color: #2d1f1a; margin-bottom: 4px; pointer-events: none; }
+    .phone.dark-phone .event-card .event-title { color: #f0f4fa; }
+    .event-card .event-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #4a3a32; margin: 6px 0 10px; pointer-events: none; }
+    .phone.dark-phone .event-card .event-meta { color: rgba(200,210,230,0.5); }
+    .event-card .event-meta i { margin-right: 4px; color: #e85078; width: 16px; }
+    .phone.dark-phone .event-card .event-meta i { color: #FFD54F; }
+    .event-card .event-desc { font-size: 12px; font-weight: 400; color: #4a3a32; line-height: 1.5; margin-bottom: 12px; pointer-events: none; opacity: 0.8; }
+    .phone.dark-phone .event-card .event-desc { color: rgba(200,210,230,0.45); }
+    .event-card .event-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(0,0,0,0.04); padding-top: 12px; pointer-events: none; }
+    .phone.dark-phone .event-card .event-footer { border-top-color: rgba(255,255,255,0.03); }
+    .event-card .price { font-weight: 700; color: #e85078; font-size: 15px; pointer-events: none; }
+    .phone.dark-phone .event-card .price { color: #FFD54F; }
+    .event-card .price small { font-weight: 400; font-size: 11px; color: #6b4f3a; }
+    .phone.dark-phone .event-card .price small { color: rgba(200,210,230,0.35); }
+    .btn-register {
+      padding: 8px 22px; border-radius: 40px; font-size: 12px; font-weight: 700;
+      background: linear-gradient(135deg, #e85078, #d04068); color: #fff;
+      border: none; cursor: pointer; transition: 0.3s; pointer-events: auto;
+    }
+    .btn-register:hover { transform: scale(1.04); box-shadow: 0 8px 28px rgba(232,80,120,0.25); }
+    .phone.dark-phone .btn-register { background: linear-gradient(135deg, #FFD54F, #FFB300); color: #1a1e2a; }
+    .btn-register.book-now { background: linear-gradient(135deg, #4CAF50, #43A047); }
+    .btn-register:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+    .event-card .seats { font-size: 11px; color: #6b4f3a; display: flex; align-items: center; gap: 4px; pointer-events: none; font-weight: 500; }
+    .phone.dark-phone .event-card .seats { color: rgba(200,210,230,0.35); }
+    .seats .dot-green { color: #4CAF50; } .seats .dot-orange { color: #FF9800; } .seats .dot-red { color: #e85078; }
+
+    .event-img.error {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e8dcd6, #d4c4bc);
+      color: #8a7a72;
+      font-size: 48px;
+      min-height: 150px;
+    }
+    .event-img.error::after {
+      content: "📸";
+      font-size: 48px;
+    }
+    .phone.dark-phone .event-img.error {
+      background: linear-gradient(135deg, #2a2e3e, #1a1e2e);
+    }
+
+    .bottom-nav {
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 8px 0 12px; background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(28px); border-top: 1px solid rgba(255,255,255,0.3);
+      position: relative; z-index: 3; margin: 0 -20px; padding-left: 20px; padding-right: 20px;
+    }
+    .phone.dark-phone .bottom-nav { background: rgba(20,24,38,0.7); border-top-color: rgba(255,255,255,0.05); }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 4px 12px; border-radius: 16px; transition: 0.3s ease;
+      cursor: pointer; position: relative; min-width: 48px;
+    }
+    .nav-item .nav-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #8a7a72; }
+    .phone.dark-phone .nav-item .nav-icon { color: #6a7a8a; }
+    .nav-item .nav-label { font-size: 9px; font-weight: 500; color: #8a7a72; }
+    .phone.dark-phone .nav-item .nav-label { color: #6a7a8a; }
+    .nav-item.active .nav-icon { color: #e85078; background: rgba(232,80,120,0.12); transform: scale(1.05); }
+    .phone.dark-phone .nav-item.active .nav-icon { color: #FFD54F; background: rgba(255,213,79,0.10); }
+    .nav-item.active .nav-label { color: #e85078; font-weight: 600; }
+    .phone.dark-phone .nav-item.active .nav-label { color: #FFD54F; }
+    .nav-item.active::after {
+      content: ''; position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      width: 20px; height: 3px; border-radius: 4px; background: linear-gradient(90deg, #e85078, #d04068);
+      animation: slideIn 0.3s ease;
+    }
+    .phone.dark-phone .nav-item.active::after { background: linear-gradient(90deg, #FFD54F, #FF9800); }
+    @keyframes slideIn { from { width: 0; opacity: 0; } to { width: 20px; opacity: 1; } }
+
+    @media (max-width: 420px) {
+      .phone { border-radius: 32px; height: 98vh; max-height: 98vh; padding: 16px 14px 0; }
+      .bottom-nav { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+      .nav-item { min-width: 40px; padding: 2px 8px; }
+      .nav-item .nav-icon { width: 24px; height: 24px; font-size: 16px; }
+      .nav-item .nav-label { font-size: 8px; }
+    }
+  </style>
+</head>
+<body>
+<div class="phone" id="phoneContainer">
+  <div class="particles-container"><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div></div>
+  
+  <div class="page-header">
+    <div class="page-title"><h1>🎯 Events</h1><p>Connect · Match · Marry</p></div>
+    <button class="my-events-btn" id="myEventsBtn"><i class="fas fa-calendar-check"></i> My Events</button>
+  </div>
+  
+  <div class="filter-tabs">
+    <span class="filter-tab active" data-filter="all">All Events</span>
+    <span class="filter-tab" data-filter="week">📅 This Week</span>
+    <span class="filter-tab" data-filter="month">📆 This Month</span>
+    <span class="filter-tab" data-filter="upcoming">🚀 Upcoming</span>
+  </div>
+  
+  <div class="event-list" id="eventList"></div>
+  
+  <div class="bottom-nav">
+    <div class="nav-item active" data-nav="events"><div class="nav-icon"><i class="fas fa-home"></i></div><span class="nav-label">Home</span></div>
+    <div class="nav-item" data-nav="my-events"><div class="nav-icon"><i class="fas fa-calendar-check"></i></div><span class="nav-label">My Events</span></div>
+    <div class="nav-item" data-nav="shortlisted"><div class="nav-icon"><i class="fas fa-star"></i></div><span class="nav-label">Shortlisted</span></div>
+    <div class="nav-item" data-nav="gallery"><div class="nav-icon"><i class="fas fa-images"></i></div><span class="nav-label">Gallery</span></div>
+    <div class="nav-item" data-nav="orders"><div class="nav-icon"><i class="fas fa-shopping-bag"></i></div><span class="nav-label">My Bookings</span></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const phone = document.getElementById('phoneContainer');
+  const body = document.body;
+  if (localStorage.getItem('darkMode') === 'true') { body.classList.add('dark-mode'); phone.classList.add('dark-phone'); }
+
+  const eventDataStore = {
+    1: { id: '1', title: 'Parichaya Vedika · June 2026', type: 'online', badge: '🟢 Online', date: '20 June 2026', time: '6:00 PM IST', venue: 'Online · Zoom', participants: '120+ verified members', fee: '₹499', seats: '45 out of 120', description: 'Connect with verified brides and grooms from across India.', zoomLink: 'https://zoom.us/j/123456789?pwd=abc123', location: 'Zoom Meeting ID: 123-456-789', status: 'upcoming', filter: 'week' },
+    2: { id: '2', title: 'Hyderabad · Grand Meet', type: 'offline', badge: '📍 Offline', date: '28 June 2026', time: '4:00 PM IST', venue: 'Novotel, Hitec City, Hyderabad', participants: '80+ verified members', fee: '₹999', seats: '18 out of 80', description: 'In-person event at Novotel. Dress code: Ethnic.', zoomLink: null, location: 'Novotel, Hitec City, Hyderabad', status: 'ongoing', filter: 'week' },
+    3: { id: '3', title: 'Vijayawada · Digital Connect', type: 'online', badge: '🟢 Online', date: '05 July 2026', time: '7:30 PM IST', venue: 'Online · Google Meet', participants: '80+ verified members', fee: '₹349', seats: '32 out of 80', description: 'Virtual meet for Vijayawada & surrounding regions.', zoomLink: 'https://meet.google.com/abc-defg-hij', location: 'Google Meet: abc-defg-hij', status: 'upcoming', filter: 'month' },
+    4: { id: '4', title: 'Chennai · Elite Matrimony', type: 'offline', badge: '📍 Offline', date: '12 July 2026', time: '5:00 PM IST', venue: 'ITC Grand Chola, Chennai', participants: '50+ verified members', fee: '₹1,499', seats: '7 out of 50', description: 'Premium offline event with curated profiles.', zoomLink: null, location: 'ITC Grand Chola, Chennai', status: 'upcoming', filter: 'month' },
+    5: { id: '5', title: 'NRI Special · Global Connect', type: 'online', badge: '🟢 Online', date: '20 July 2026', time: '8:00 PM IST', venue: 'Online · Zoom', participants: '100+ verified members', fee: '₹799', seats: '25 out of 100', description: 'Exclusive virtual event for NRIs and global professionals.', zoomLink: 'https://zoom.us/j/987654321?pwd=xyz789', location: 'Zoom Meeting ID: 987-654-321', status: 'upcoming', filter: 'upcoming' },
+    6: { id: '6', title: 'Bengaluru · Grand Meet', type: 'offline', badge: '📍 Offline', date: '28 July 2026', time: '4:30 PM IST', venue: 'The Ritz-Carlton, Bengaluru', participants: '70+ verified members', fee: '₹1,299', seats: '12 out of 70', description: 'Premium offline event at The Ritz-Carlton.', zoomLink: null, location: 'The Ritz-Carlton, Bengaluru', status: 'upcoming', filter: 'upcoming' }
+  };
+
+  // Updated image map with working images for all events
+  const imageMap = {
+    '1': 'https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '2': 'https://images.pexels.com/photos/2604478/pexels-photo-2604478.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '3': 'https://images.pexels.com/photos/3194523/pexels-photo-3194523.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '4': 'https://images.pexels.com/photos/3182764/pexels-photo-3182764.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '5': 'https://images.pexels.com/photos/3184290/pexels-photo-3184290.jpeg?auto=compress&cs=tinysrgb&w=600',
+    '6': 'https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=600'
+  };
+
+  // Fallback images if any fails
+  const fallbackImages = [
+    'https://images.pexels.com/photos/3184296/pexels-photo-3184296.jpeg?auto=compress&cs=tinysrgb&w=600',
+    'https://images.pexels.com/photos/2604478/pexels-photo-2604478.jpeg?auto=compress&cs=tinysrgb&w=600',
+    'https://images.pexels.com/photos/3194523/pexels-photo-3194523.jpeg?auto=compress&cs=tinysrgb&w=600'
+  ];
+
+  function renderEvents(filter = 'all') {
+    const list = document.getElementById('eventList');
+    list.innerHTML = '';
+    Object.keys(eventDataStore).forEach(key => {
+      const data = eventDataStore[key];
+      if (filter !== 'all' && data.filter !== filter) return;
+      const isBooked = localStorage.getItem(`event_booked_${key}`) === 'true';
+      const img = imageMap[key] || fallbackImages[key % fallbackImages.length];
+      const seatNum = parseInt(data.seats.split(' ')[0]);
+      const dotColor = seatNum > 20 ? 'green' : seatNum > 10 ? 'orange' : 'red';
+      list.innerHTML += `
+        <div class="event-card" data-event="${key}">
+          <img class="event-img" src="${img}" alt="${data.title}" loading="lazy" onerror="this.classList.add('error'); this.src='';" />
+          <div class="card-body">
+            <span class="badge ${data.type}">${data.badge}</span>
+            <div class="event-title">${data.title}</div>
+            <div class="event-meta">
+              <span><i class="far fa-calendar-alt"></i> ${data.date}</span>
+              <span><i class="far fa-clock"></i> ${data.time}</span>
+              <span><i class="fas fa-users"></i> ${data.participants}</span>
+            </div>
+            <div class="event-desc">${data.description}</div>
+            <div class="event-footer">
+              <div class="price">${data.fee} <small>per person</small></div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="seats"><i class="fas fa-circle dot-${dotColor}"></i> ${data.seats}</span>
+                <button class="btn-register ${isBooked ? 'book-now' : ''}" data-event="${key}" ${isBooked ? 'disabled' : ''}>${isBooked ? '✅ Booked' : 'Book Now'}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  renderEvents();
+
+  // Filter tabs
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      renderEvents(this.dataset.filter);
+    });
+  });
+
+  // Event card click
+  document.querySelectorAll('.event-card').forEach(card => {
+    card.addEventListener('click', function(e) {
+      if (e.target.closest('.btn-register')) return;
+      const key = this.dataset.event;
+      localStorage.setItem('currentEvent', JSON.stringify(eventDataStore[key]));
+      localStorage.setItem('currentEventId', key);
+      localStorage.setItem('fromEvents', 'true');
+      localStorage.removeItem('isBooked');
+      localStorage.removeItem('bookingStatus');
+      window.location.href = 'event-detail.html';
+    });
+  });
+
+  // Register button
+  document.querySelectorAll('.btn-register').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const key = this.dataset.event;
+      if (localStorage.getItem(`event_booked_${key}`) === 'true') {
+        alert('✅ Already booked!');
+        return;
+      }
+      localStorage.setItem('selectedEvent', JSON.stringify(eventDataStore[key]));
+      localStorage.setItem('selectedEventId', key);
+      localStorage.setItem('fromEvents', 'true');
+      localStorage.removeItem('isBooked');
+      localStorage.removeItem('bookingStatus');
+      window.location.href = 'booking.html';
+    });
+  });
+
+  // My Events button
+  document.getElementById('myEventsBtn').addEventListener('click', () => window.location.href = 'my-events.html');
+
+  // Bottom nav
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function() {
+      const nav = this.dataset.nav;
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      this.classList.add('active');
+      if (nav === 'events') return;
+      const map = { 
+        'my-events': 'my-events.html', 
+        'shortlisted': 'shortlisted.html', 
+        'gallery': 'gallery.html', 
+        'orders': 'my-orders.html' 
+      };
+      if (map[nav]) window.location.href = map[nav];
+    });
+  });
+
+  if (!localStorage.getItem('isLoggedIn')) localStorage.setItem('isLoggedIn', 'true');
+})();
+</script>
+</body>
+</html>

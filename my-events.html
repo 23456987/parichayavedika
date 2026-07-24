@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>My Events</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body {
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      padding: 16px; background: #f5f0ed; transition: background 0.3s;
+    }
+    body.dark-mode { 
+      background: #1a1e2a;
+      background-image: radial-gradient(circle at 20% 30%, rgba(40,50,70,0.6) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(30,40,60,0.5) 0%, transparent 50%),
+        linear-gradient(145deg, #1a1e2a 0%, #0f121c 100%);
+    }
+    .phone {
+      width: 390px; max-width: 100%; height: 844px; max-height: 95vh;
+      border-radius: 44px; background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.5);
+      overflow: hidden; position: relative; box-shadow: 0 40px 80px rgba(0,0,0,0.08);
+      z-index: 1; display: flex; flex-direction: column; padding: 20px 20px 0px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .phone.dark-phone { 
+      background: rgba(20,24,38,0.85); 
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    }
+    .phone::before {
+      content: ''; position: absolute; inset: -2px; border-radius: 46px; padding: 2px;
+      background: rgba(255,255,255,0.2); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: 0;
+      animation: borderGlow 6s ease-in-out infinite;
+    }
+    .phone.dark-phone::before { background: rgba(255,255,255,0.04); }
+    @keyframes borderGlow { 0%,100% { opacity: 0.5; } 50% { opacity: 0.9; } }
+
+    .particles-container {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      overflow: hidden; pointer-events: none; z-index: 1; border-radius: 44px;
+    }
+    .particle {
+      position: absolute; border-radius: 50%; background: rgba(255,215,0,0.10);
+      animation: floatParticle linear infinite;
+    }
+    .particle:nth-child(1) { width: 6px; height: 6px; left: 10%; animation-duration: 8s; }
+    .particle:nth-child(2) { width: 10px; height: 10px; left: 20%; animation-duration: 10s; animation-delay: 1s; }
+    .particle:nth-child(3) { width: 4px; height: 4px; left: 30%; animation-duration: 7s; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 8px; height: 8px; left: 40%; animation-duration: 12s; animation-delay: 0.5s; }
+    .particle:nth-child(5) { width: 5px; height: 5px; left: 50%; animation-duration: 9s; animation-delay: 1.5s; }
+    .particle:nth-child(6) { width: 12px; height: 12px; left: 60%; animation-duration: 11s; animation-delay: 2.5s; }
+    .particle:nth-child(7) { width: 7px; height: 7px; left: 70%; animation-duration: 8s; animation-delay: 0.8s; }
+    .particle:nth-child(8) { width: 9px; height: 9px; left: 80%; animation-duration: 13s; animation-delay: 1.8s; }
+    .particle:nth-child(9) { width: 4px; height: 4px; left: 90%; animation-duration: 6s; animation-delay: 3s; }
+    .particle:nth-child(10) { width: 11px; height: 11px; left: 15%; animation-duration: 10s; animation-delay: 2s; }
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; } 90% { opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1) rotate(720deg); opacity: 0; }
+    }
+
+    .top-bar {
+      display: flex; align-items: center; gap: 12px; padding: 4px 0 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.2); margin-bottom: 16px;
+      position: relative; z-index: 3;
+    }
+    .phone.dark-phone .top-bar { border-bottom-color: rgba(255,255,255,0.05); }
+    .top-bar .back {
+      width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+      border-radius: 30px; background: rgba(255,255,255,0.3); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2); cursor: pointer; transition: 0.2s;
+      font-size: 18px; color: #4a3a32;
+    }
+    .top-bar .back:hover { transform: scale(1.05); background: rgba(255,255,255,0.5); }
+    .phone.dark-phone .top-bar .back { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.06); color: #b0b8c8; }
+    .phone.dark-phone .top-bar .back:hover { background: rgba(255,255,255,0.1); }
+    .top-bar .title { font-size: 22px; font-weight: 800; color: #2d1f1a; flex: 1; letter-spacing: -0.5px; }
+    .phone.dark-phone .top-bar .title { color: #f0f4fa; }
+    .top-bar .title i { color: #e85078; margin-right: 10px; }
+    .phone.dark-phone .top-bar .title i { color: #FFD54F; }
+    .top-bar .badge-count {
+      font-size: 13px; font-weight: 700; color: #e85078;
+      background: rgba(232,80,120,0.12); padding: 6px 14px; border-radius: 30px;
+      backdrop-filter: blur(4px);
+    }
+    .phone.dark-phone .top-bar .badge-count { color: #FFD54F; background: rgba(255,213,79,0.10); }
+
+    .stats-row {
+      display: flex; gap: 12px; margin-bottom: 16px; position: relative; z-index: 3;
+    }
+    .stat-card {
+      flex: 1; background: rgba(255,255,255,0.3); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 16px;
+      padding: 12px 14px; text-align: center; transition: 0.3s;
+    }
+    .phone.dark-phone .stat-card { background: rgba(30,35,50,0.3); border-color: rgba(255,255,255,0.05); }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-card .number { font-size: 20px; font-weight: 800; color: #2d1f1a; }
+    .phone.dark-phone .stat-card .number { color: #f0f4fa; }
+    .stat-card .label { font-size: 10px; font-weight: 500; color: #6b4f3a; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .phone.dark-phone .stat-card .label { color: rgba(200,210,230,0.5); }
+    .stat-card .number .highlight { color: #e85078; }
+    .phone.dark-phone .stat-card .number .highlight { color: #FFD54F; }
+
+    .event-list { 
+      flex: 1; overflow-y: auto; padding-right: 4px; 
+      position: relative; z-index: 3; scrollbar-width: thin;
+    }
+    .event-list::-webkit-scrollbar { width: 3px; }
+    .event-list::-webkit-scrollbar-thumb { background: rgba(232,80,120,0.3); border-radius: 10px; }
+
+    .event-item {
+      background: rgba(255,255,255,0.5); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 20px;
+      padding: 18px 18px 16px; margin-bottom: 14px; cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .event-item::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #e85078, #FF6B9D);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .event-item:hover::before { opacity: 1; }
+    .phone.dark-phone .event-item::before { background: linear-gradient(90deg, #FFD54F, #FF9800); }
+    .event-item:hover { 
+      transform: translateY(-4px) scale(1.01); 
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+      border-color: rgba(232,80,120,0.15);
+    }
+    .phone.dark-phone .event-item { background: rgba(30,35,50,0.5); border-color: rgba(255,255,255,0.06); }
+    .phone.dark-phone .event-item:hover { border-color: rgba(255,213,79,0.15); }
+
+    .event-item .event-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 6px;
+    }
+    .event-item .name { 
+      font-weight: 700; color: #2d1f1a; font-size: 16px; 
+      flex: 1; margin-right: 8px;
+    }
+    .phone.dark-phone .event-item .name { color: #f0f4fa; }
+    .event-item .status {
+      display: inline-block; padding: 3px 14px; border-radius: 30px;
+      font-size: 10px; font-weight: 700; white-space: nowrap;
+      letter-spacing: 0.3px; flex-shrink: 0;
+    }
+    .status.upcoming { background: #2196F3; color: #fff; }
+    .status.ongoing { background: #4CAF50; color: #fff; animation: pulse 2s infinite; }
+    .status.ended { background: #9E9E9E; color: #fff; }
+    .status.present { background: #8BC34A; color: #fff; }
+    .status.location-checked { background: #FF5722; color: #fff; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+    .event-item .meta {
+      font-size: 13px; color: #6b4f3a; margin-top: 6px;
+      display: flex; flex-wrap: wrap; gap: 14px;
+    }
+    .phone.dark-phone .event-item .meta { color: rgba(200,210,230,0.5); }
+    .event-item .meta i { margin-right: 4px; color: #e85078; width: 16px; }
+    .phone.dark-phone .event-item .meta i { color: #FFD54F; }
+
+    .event-item .location-status {
+      font-size: 11px; color: #FF5722; margin-top: 4px; display: block;
+    }
+    .event-item .location-status i { margin-right: 4px; }
+
+    .event-item .event-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 12px; padding-top: 12px;
+      border-top: 1px solid rgba(0,0,0,0.04);
+    }
+    .phone.dark-phone .event-item .event-footer { border-top-color: rgba(255,255,255,0.04); }
+    .event-item .event-footer .detail-link {
+      font-size: 12px; font-weight: 600; color: #e85078;
+      text-decoration: none; display: flex; align-items: center; gap: 4px;
+      transition: 0.3s;
+    }
+    .event-item .event-footer .detail-link:hover { gap: 8px; }
+    .phone.dark-phone .event-item .event-footer .detail-link { color: #FFD54F; }
+    .event-item .event-footer .event-time {
+      font-size: 12px; color: #6b4f3a;
+    }
+    .phone.dark-phone .event-item .event-footer .event-time { color: rgba(200,210,230,0.4); }
+
+    .empty-state {
+      text-align: center; padding: 60px 20px; color: #6b4f3a;
+      position: relative; z-index: 3;
+    }
+    .phone.dark-phone .empty-state { color: rgba(200,210,230,0.5); }
+    .empty-state .icon-wrapper {
+      width: 100px; height: 100px; margin: 0 auto 20px;
+      background: rgba(232,80,120,0.08); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .phone.dark-phone .empty-state .icon-wrapper { background: rgba(255,213,79,0.05); }
+    .empty-state i { font-size: 48px; color: #e85078; opacity: 0.6; }
+    .phone.dark-phone .empty-state i { color: #FFD54F; }
+    .empty-state h3 { font-size: 22px; font-weight: 700; color: #2d1f1a; margin-bottom: 8px; }
+    .phone.dark-phone .empty-state h3 { color: #f0f4fa; }
+    .empty-state p { font-size: 14px; margin-bottom: 24px; }
+    .empty-state .browse-btn {
+      padding: 12px 40px; border-radius: 40px; border: none;
+      background: linear-gradient(135deg, #e85078, #d04068);
+      color: #fff; font-weight: 700; cursor: pointer; transition: 0.3s;
+      font-size: 15px; box-shadow: 0 4px 24px rgba(232,80,120,0.25);
+    }
+    .empty-state .browse-btn:hover { transform: scale(1.05); box-shadow: 0 8px 32px rgba(232,80,120,0.35); }
+    .phone.dark-phone .empty-state .browse-btn { background: linear-gradient(135deg, #FFD54F, #FF9800); color: #1a1e2a; }
+
+    .bottom-nav {
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 8px 0 12px; background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border-top: 1px solid rgba(255,255,255,0.3);
+      position: relative; z-index: 3; margin: 0 -20px;
+      padding-left: 20px; padding-right: 20px;
+      transition: background 0.3s, border-color 0.3s;
+      flex-shrink: 0;
+    }
+    .phone.dark-phone .bottom-nav { background: rgba(20,24,38,0.7); border-top-color: rgba(255,255,255,0.05); }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 4px 12px; border-radius: 16px; transition: 0.3s ease;
+      cursor: pointer; position: relative; min-width: 48px;
+    }
+    .nav-item .nav-icon { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #8a7a72; }
+    .phone.dark-phone .nav-item .nav-icon { color: #6a7a8a; }
+    .nav-item .nav-label { font-size: 9px; font-weight: 500; color: #8a7a72; }
+    .phone.dark-phone .nav-item .nav-label { color: #6a7a8a; }
+    .nav-item.active .nav-icon { color: #e85078; background: rgba(232,80,120,0.12); transform: scale(1.05); }
+    .phone.dark-phone .nav-item.active .nav-icon { color: #FFD54F; background: rgba(255,213,79,0.10); }
+    .nav-item.active .nav-label { color: #e85078; font-weight: 600; }
+    .phone.dark-phone .nav-item.active .nav-label { color: #FFD54F; }
+    .nav-item.active::after {
+      content: ''; position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      width: 20px; height: 3px; border-radius: 4px;
+      background: linear-gradient(90deg, #e85078, #d04068);
+      animation: slideIn 0.3s ease;
+    }
+    .phone.dark-phone .nav-item.active::after { background: linear-gradient(90deg, #FFD54F, #FF9800); }
+    @keyframes slideIn { from { width: 0; opacity: 0; } to { width: 20px; opacity: 1; } }
+
+    @media (max-width: 420px) {
+      .phone { border-radius: 32px; height: 98vh; max-height: 98vh; padding: 16px 14px 0; }
+      .bottom-nav { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+      .nav-item { min-width: 40px; padding: 2px 8px; }
+      .nav-item .nav-icon { width: 24px; height: 24px; font-size: 16px; }
+      .nav-item .nav-label { font-size: 8px; }
+      .stats-row { gap: 8px; }
+      .stat-card { padding: 10px 12px; }
+      .stat-card .number { font-size: 17px; }
+      .event-item { padding: 14px; }
+      .event-item .name { font-size: 14px; }
+    }
+    @media (max-height: 700px) {
+      .phone { padding: 12px 12px 0; }
+      .top-bar { padding: 2px 0 10px; margin-bottom: 10px; }
+      .top-bar .title { font-size: 18px; }
+      .stats-row { margin-bottom: 10px; }
+      .stat-card { padding: 8px 10px; }
+      .stat-card .number { font-size: 15px; }
+      .event-item { padding: 12px 14px; margin-bottom: 10px; }
+      .event-item .name { font-size: 13px; }
+      .bottom-nav { padding: 4px 12px 8px; }
+    }
+  </style>
+</head>
+<body>
+<div class="phone" id="phoneContainer">
+  <div class="particles-container">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="top-bar">
+    <div class="back" id="backBtn"><i class="fas fa-chevron-left"></i></div>
+    <div class="title"><i class="fas fa-calendar-check"></i>My Events</div>
+    <span class="badge-count" id="eventCount">0</span>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="number"><span class="highlight" id="totalCount">0</span></div>
+      <div class="label">Total Bookings</div>
+    </div>
+    <div class="stat-card">
+      <div class="number"><span class="highlight" id="upcomingCount">0</span></div>
+      <div class="label">Upcoming</div>
+    </div>
+    <div class="stat-card">
+      <div class="number"><span class="highlight" id="ongoingCount">0</span></div>
+      <div class="label">Ongoing</div>
+    </div>
+  </div>
+
+  <div class="event-list" id="eventList"></div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-nav="events"><div class="nav-icon"><i class="fas fa-home"></i></div><span class="nav-label">Home</span></div>
+    <div class="nav-item active" data-nav="my-events"><div class="nav-icon"><i class="fas fa-calendar-check"></i></div><span class="nav-label">My Events</span></div>
+    <div class="nav-item" data-nav="shortlisted"><div class="nav-icon"><i class="fas fa-star"></i></div><span class="nav-label">Shortlisted</span></div>
+    <div class="nav-item" data-nav="gallery"><div class="nav-icon"><i class="fas fa-images"></i></div><span class="nav-label">Gallery</span></div>
+    <div class="nav-item" data-nav="orders"><div class="nav-icon"><i class="fas fa-shopping-bag"></i></div><span class="nav-label">My Bookings</span></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const phone = document.getElementById('phoneContainer');
+  const body = document.body;
+  if (localStorage.getItem('darkMode') === 'true') { 
+    body.classList.add('dark-mode'); 
+    phone.classList.add('dark-phone'); 
+  }
+
+  // Event Data Store - Including type
+  const eventDataStore = {
+    1: { id: '1', title: 'Parichaya Vedika · June 2026', type: 'online', date: '20 Jun 2026', time: '6:00 PM', status: 'upcoming', location: 'Online · Zoom', fee: '₹499' },
+    2: { id: '2', title: 'Hyderabad · Grand Meet', type: 'offline', date: '28 Jun 2026', time: '4:00 PM', status: 'ongoing', location: 'Novotel, Hyderabad', fee: '₹999' },
+    3: { id: '3', title: 'Vijayawada · Digital Connect', type: 'online', date: '05 Jul 2026', time: '7:30 PM', status: 'upcoming', location: 'Online · Google Meet', fee: '₹349' },
+    4: { id: '4', title: 'Chennai · Elite Matrimony', type: 'offline', date: '12 Jul 2026', time: '5:00 PM', status: 'upcoming', location: 'ITC Grand Chola, Chennai', fee: '₹1,499' },
+    5: { id: '5', title: 'NRI Special · Global Connect', type: 'online', date: '20 Jul 2026', time: '8:00 PM', status: 'upcoming', location: 'Online · Zoom', fee: '₹799' },
+    6: { id: '6', title: 'Bengaluru · Grand Meet', type: 'offline', date: '28 Jul 2026', time: '4:30 PM', status: 'ended', location: 'The Ritz-Carlton, Bengaluru', fee: '₹1,299' }
+  };
+
+  const list = document.getElementById('eventList');
+  let bookedEvents = [];
+  let stats = { total: 0, upcoming: 0, ongoing: 0 };
+
+  // Collect booked events with correct status
+  for (let key in eventDataStore) {
+    if (localStorage.getItem(`event_booked_${key}`) === 'true') {
+      const data = eventDataStore[key];
+      
+      // Check presence and location status
+      const presenceMarked = localStorage.getItem('presenceMarked') === 'true' && 
+                            localStorage.getItem(`event_presence_${key}`) === 'true';
+      const locationChecked = localStorage.getItem(`location_checked_${key}`) === 'true';
+      const isOffline = data.type === 'offline';
+      
+      let statusClass = data.status;
+      let statusText = data.status.toUpperCase();
+      let statusIcon = '📌';
+      let locationStatus = '';
+      
+      // Determine correct status based on event type and state
+      if (data.status === 'ongoing') {
+        if (presenceMarked) {
+          statusClass = 'present';
+          statusText = '✅ PRESENT';
+          statusIcon = '🎯';
+        } else if (isOffline && locationChecked) {
+          statusClass = 'location-checked';
+          statusText = '📍 CHECKED IN';
+          statusIcon = '📍';
+          locationStatus = '📍 Location verified - Mark presence to confirm attendance';
+        } else if (isOffline && !locationChecked) {
+          statusClass = 'ongoing';
+          statusText = '🔴 LIVE';
+          statusIcon = '🟢';
+          locationStatus = '📍 Check-in required at the venue';
+        } else {
+          statusClass = 'ongoing';
+          statusText = '🔴 LIVE';
+          statusIcon = '🟢';
+        }
+      } else if (data.status === 'upcoming') {
+        statusClass = 'upcoming';
+        statusText = '⏳ UPCOMING';
+        statusIcon = '⏳';
+      } else if (data.status === 'ended') {
+        if (presenceMarked) {
+          statusClass = 'present';
+          statusText = '✅ ATTENDED';
+          statusIcon = '🎯';
+        } else {
+          statusClass = 'ended';
+          statusText = '✅ ENDED';
+          statusIcon = '✅';
+        }
+      }
+      
+      bookedEvents.push({
+        id: key,
+        ...data,
+        statusClass,
+        statusText,
+        statusIcon,
+        presenceMarked,
+        locationChecked,
+        isOffline,
+        locationStatus
+      });
+      
+      // Update stats
+      stats.total++;
+      if (data.status === 'upcoming') stats.upcoming++;
+      if (data.status === 'ongoing' && !presenceMarked) stats.ongoing++;
+    }
+  }
+
+  // Update stats
+  document.getElementById('totalCount').textContent = stats.total;
+  document.getElementById('upcomingCount').textContent = stats.upcoming;
+  document.getElementById('ongoingCount').textContent = stats.ongoing;
+  document.getElementById('eventCount').textContent = stats.total;
+
+  // Render events
+  if (bookedEvents.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="icon-wrapper">
+          <i class="fas fa-calendar-plus"></i>
+        </div>
+        <h3>No Bookings Yet</h3>
+        <p>Browse events and book your spot<br/>to start your journey!</p>
+        <button class="browse-btn" onclick="window.location.href='index.html'">
+          <i class="fas fa-search"></i> Browse Events
+        </button>
+      </div>
+    `;
+  } else {
+    // Sort events: ongoing first, then upcoming, then ended
+    const statusOrder = { 'ongoing': 0, 'location-checked': 0, 'present': 0, 'upcoming': 1, 'ended': 2 };
+    bookedEvents.sort((a, b) => (statusOrder[a.statusClass] || 3) - (statusOrder[b.statusClass] || 3));
+    
+    bookedEvents.forEach(data => {
+      const div = document.createElement('div');
+      div.className = 'event-item';
+      
+      let statusMessage = '';
+      if (data.statusClass === 'ongoing') {
+        statusMessage = '🔴 Happening Now!';
+        if (data.isOffline && !data.locationChecked && !data.presenceMarked) {
+          statusMessage = '📍 Check-in required at venue';
+        }
+      } else if (data.statusClass === 'location-checked') {
+        statusMessage = '📍 Checked-in, mark presence';
+      } else if (data.statusClass === 'present') {
+        statusMessage = '🎯 You attended this event';
+      } else if (data.statusClass === 'upcoming') {
+        statusMessage = '⏳ Coming Soon';
+      } else if (data.statusClass === 'ended') {
+        statusMessage = '✅ Completed';
+      }
+      
+      // Location status for offline events
+      let locationHtml = '';
+      if (data.isOffline && data.status === 'ongoing' && !data.presenceMarked) {
+        if (data.locationChecked) {
+          locationHtml = `<span class="location-status"><i class="fas fa-check-circle" style="color:#4CAF50;"></i> Location Verified ✓</span>`;
+        } else {
+          locationHtml = `<span class="location-status"><i class="fas fa-map-pin"></i> Check-in Required</span>`;
+        }
+      }
+      
+      div.innerHTML = `
+        <div class="event-header">
+          <div class="name">${data.title}</div>
+          <span class="status ${data.statusClass}">${data.statusIcon} ${data.statusText}</span>
+        </div>
+        <div class="meta">
+          <span><i class="far fa-calendar-alt"></i> ${data.date}</span>
+          <span><i class="far fa-clock"></i> ${data.time}</span>
+          <span><i class="fas fa-map-pin"></i> ${data.location}</span>
+          <span><i class="fas fa-tag"></i> ${data.fee}</span>
+        </div>
+        ${locationHtml}
+        <div class="event-footer">
+          <span class="event-time"><i class="far fa-clock"></i> ${statusMessage}</span>
+          <span class="detail-link"><i class="fas fa-arrow-right"></i> View Details</span>
+        </div>
+      `;
+      
+      div.addEventListener('click', function() {
+        // Store full event data including type
+        const fullData = {
+          ...data,
+          type: data.type,
+          status: data.status
+        };
+        localStorage.setItem('currentEventId', data.id);
+        localStorage.setItem('currentEvent', JSON.stringify(fullData));
+        localStorage.setItem('fromMyEvents', 'true');
+        localStorage.removeItem('fromEvents');
+        localStorage.removeItem('fromBooking');
+        localStorage.removeItem('fromEventDetail');
+        window.location.href = 'event-detail.html';
+      });
+      
+      list.appendChild(div);
+    });
+  }
+
+  // Back button
+  document.getElementById('backBtn').addEventListener('click', () => {
+    window.location.href = 'index.html';
+  });
+
+  // Bottom nav
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function() {
+      const nav = this.dataset.nav;
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      this.classList.add('active');
+      if (nav === 'my-events') return;
+      const map = { 
+        'events': 'index.html', 
+        'shortlisted': 'shortlisted.html', 
+        'gallery': 'gallery.html', 
+        'orders': 'my-orders.html' 
+      };
+      if (map[nav]) window.location.href = map[nav];
+    });
+  });
+
+  if (!localStorage.getItem('isLoggedIn')) localStorage.setItem('isLoggedIn', 'true');
+})();
+</script>
+</body>
+</html>

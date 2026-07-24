@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Parichaya Vedika · About</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; background: #f0edea; transition: background 0.4s; }
+    body.dark-mode { background: #12161f; background-image: radial-gradient(circle at 30% 20%, rgba(50,60,90,0.4) 0%, transparent 50%), radial-gradient(circle at 70% 80%, rgba(30,40,70,0.3) 0%, transparent 50%), linear-gradient(145deg, #12161f 0%, #080b12 100%); }
+
+    .phone { width: 390px; max-width: 100%; height: 844px; max-height: 95vh; border-radius: 48px; background: rgba(255,255,255,0.88); backdrop-filter: blur(40px) saturate(200%); -webkit-backdrop-filter: blur(40px) saturate(200%); border: 1px solid rgba(255,255,255,0.5); overflow: hidden; position: relative; box-shadow: 0 50px 100px rgba(0,0,0,0.06); z-index: 1; display: flex; flex-direction: column; padding: 20px 20px 0px; transition: background 0.4s, border-color 0.4s, box-shadow 0.4s; }
+    .phone.dark-phone { background: rgba(18,22,31,0.92); border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 50px 100px rgba(0,0,0,0.5); }
+    .phone::before { content: ''; position: absolute; inset: -2px; border-radius: 50px; padding: 2px; background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.05)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; z-index: 0; animation: borderPulse 8s ease-in-out infinite; }
+    .phone.dark-phone::before { background: linear-gradient(135deg, rgba(255,215,79,0.15), rgba(255,255,255,0.02)); }
+    @keyframes borderPulse { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+    .particles-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 1; border-radius: 48px; }
+    .particle { position: absolute; border-radius: 50%; background: rgba(255,215,0,0.06); animation: floatParticle linear infinite; }
+    .particle:nth-child(1) { width: 8px; height: 8px; left: 8%; animation-duration: 9s; }
+    .particle:nth-child(2) { width: 14px; height: 14px; left: 18%; animation-duration: 11s; animation-delay: 1s; }
+    .particle:nth-child(3) { width: 5px; height: 5px; left: 28%; animation-duration: 8s; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 10px; height: 10px; left: 38%; animation-duration: 13s; animation-delay: 0.5s; }
+    .particle:nth-child(5) { width: 7px; height: 7px; left: 48%; animation-duration: 10s; animation-delay: 1.5s; }
+    .particle:nth-child(6) { width: 16px; height: 16px; left: 58%; animation-duration: 12s; animation-delay: 2.5s; }
+    .particle:nth-child(7) { width: 9px; height: 9px; left: 68%; animation-duration: 9s; animation-delay: 0.8s; }
+    .particle:nth-child(8) { width: 12px; height: 12px; left: 78%; animation-duration: 14s; animation-delay: 1.8s; }
+    .particle:nth-child(9) { width: 6px; height: 6px; left: 88%; animation-duration: 7s; animation-delay: 3s; }
+    .particle:nth-child(10) { width: 15px; height: 15px; left: 12%; animation-duration: 11s; animation-delay: 2s; }
+    @keyframes floatParticle { 0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100vh) scale(1) rotate(720deg); opacity: 0; } }
+
+    .top-bar { display: flex; align-items: center; padding: 4px 0 14px; position: relative; z-index: 3; border-bottom: 1px solid rgba(255,255,255,0.15); margin-bottom: 12px; gap: 14px; }
+    .phone.dark-phone .top-bar { border-bottom-color: rgba(255,255,255,0.04); }
+    .top-bar .back { font-size: 18px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 30px; background: rgba(255,255,255,0.4); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.15); transition: 0.25s; cursor: pointer; color: #1a1a2e; }
+    .phone.dark-phone .top-bar .back { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.04); color: #d0d8e8; }
+    .top-bar .back:hover { transform: scale(1.04); background: rgba(232,80,120,0.08); }
+    .top-bar .title { font-size: 18px; font-weight: 700; color: #1a1a2e; flex: 1; letter-spacing: -0.3px; }
+    .phone.dark-phone .top-bar .title { color: #f0f4fa; }
+    .top-bar .title i { margin-right: 8px; color: #e85078; }
+    .phone.dark-phone .top-bar .title i { color: #FFD54F; }
+
+    .about-content { flex: 1; overflow-y: auto; padding-right: 4px; position: relative; z-index: 3; scrollbar-width: thin; display: flex; flex-direction: column; align-items: center; }
+    .about-content::-webkit-scrollbar { width: 3px; }
+    .about-content::-webkit-scrollbar-thumb { background: rgba(232,80,120,0.3); border-radius: 10px; }
+    .phone.dark-phone .about-content::-webkit-scrollbar-thumb { background: rgba(255,213,79,0.2); }
+
+    /* ===== LOGO IMAGE ===== */
+    .about-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 16px 0 14px;
+      border: 3px solid rgba(255,255,255,0.5);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.06), 0 0 0 1px rgba(255,255,255,0.1);
+      position: relative;
+      transition: 0.4s ease;
+      flex-shrink: 0;
+      background: #f0e8e3;
+    }
+    .phone.dark-phone .about-logo {
+      border-color: rgba(255,215,79,0.15);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      background: #2a2e3e;
+    }
+    .about-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      padding: 8px;
+      transition: transform 0.5s ease;
+    }
+    .about-logo:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Glow ring behind logo */
+    .about-logo-wrapper {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .about-logo-wrapper::before {
+      content: '';
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,80,120,0.06) 0%, transparent 70%);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%,100% { transform: scale(0.95); opacity: 0.5; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .about-title { font-size: 24px; font-weight: 800; color: #1a1a2e; text-align: center; letter-spacing: -0.5px; }
+    .phone.dark-phone .about-title { color: #f0f4fa; }
+    .about-title .highlight { background: linear-gradient(135deg, #FFD54F, #FF9800, #FF6F00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; background-size: 200% 200%; animation: gradientShift 3s ease-in-out infinite; }
+    @keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+    .about-version { font-size: 12px; color: #6b4f3a; opacity: 0.4; margin-top: 2px; font-weight: 500; letter-spacing: 0.3px; }
+    .phone.dark-phone .about-version { color: rgba(200,210,230,0.25); }
+
+    .about-description { text-align: center; padding: 18px 22px; background: rgba(255,255,255,0.4); backdrop-filter: blur(16px); border-radius: 20px; margin: 16px 0; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 4px 20px rgba(0,0,0,0.02); }
+    .phone.dark-phone .about-description { background: rgba(30,35,50,0.4); border-color: rgba(255,255,255,0.04); box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+    .about-description p { font-size: 14px; color: #4a3a32; line-height: 1.8; font-weight: 400; }
+    .phone.dark-phone .about-description p { color: rgba(200,210,230,0.7); }
+    .about-description strong { color: #1a1a2e; font-weight: 700; }
+    .phone.dark-phone .about-description strong { color: #f0f4fa; }
+
+    .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin: 6px 0 16px; }
+    .feature-card { background: rgba(255,255,255,0.4); backdrop-filter: blur(12px); border-radius: 18px; padding: 16px 12px; text-align: center; border: 1px solid rgba(255,255,255,0.12); transition: 0.3s ease; }
+    .feature-card:hover { transform: translateY(-2px); background: rgba(255,255,255,0.5); }
+    .phone.dark-phone .feature-card { background: rgba(30,35,50,0.4); border-color: rgba(255,255,255,0.04); }
+    .phone.dark-phone .feature-card:hover { background: rgba(40,45,65,0.5); }
+    .feature-card i { font-size: 24px; color: #e85078; margin-bottom: 6px; display: block; }
+    .phone.dark-phone .feature-card i { color: #FFD54F; }
+    .feature-card .label { font-size: 11px; font-weight: 600; color: #1a1a2e; letter-spacing: 0.2px; }
+    .phone.dark-phone .feature-card .label { color: #d0d8e8; }
+
+    .about-links { width: 100%; margin: 6px 0 12px; }
+    .about-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: rgba(255,255,255,0.3); backdrop-filter: blur(12px); border-radius: 16px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; transition: all 0.25s ease; }
+    .phone.dark-phone .about-link { background: rgba(30,35,50,0.3); border-color: rgba(255,255,255,0.04); }
+    .about-link:hover { background: rgba(255,255,255,0.5); transform: translateX(4px); }
+    .phone.dark-phone .about-link:hover { background: rgba(40,45,65,0.4); }
+    .about-link .left { display: flex; align-items: center; gap: 14px; }
+    .about-link .left i { color: #e85078; font-size: 16px; width: 24px; text-align: center; }
+    .phone.dark-phone .about-link .left i { color: #FFD54F; }
+    .about-link .left .text { font-size: 13px; font-weight: 500; color: #1a1a2e; }
+    .phone.dark-phone .about-link .left .text { color: #d0d8e8; }
+    .about-link .arrow { color: #6b4f3a; opacity: 0.25; font-size: 12px; }
+
+    .toast { position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(0,0,0,0.75); backdrop-filter: blur(24px); color: #fff; padding: 12px 28px; border-radius: 40px; font-size: 13px; font-weight: 600; z-index: 10; opacity: 0; transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1); pointer-events: none; white-space: nowrap; box-shadow: 0 12px 48px rgba(0,0,0,0.15); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .bottom-nav { display: flex; justify-content: space-around; align-items: center; padding: 10px 0 14px; background: rgba(255,255,255,0.5); backdrop-filter: blur(32px) saturate(200%); -webkit-backdrop-filter: blur(32px) saturate(200%); border-top: 1px solid rgba(255,255,255,0.15); position: relative; z-index: 3; margin: 0 -20px; padding-left: 20px; padding-right: 20px; transition: background 0.4s, border-color 0.4s; }
+    .phone.dark-phone .bottom-nav { background: rgba(18,22,31,0.5); border-top-color: rgba(255,255,255,0.02); }
+
+    .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 14px; border-radius: 20px; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); cursor: pointer; position: relative; min-width: 48px; }
+    .nav-item .nav-icon { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 16px; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); font-size: 18px; color: #8a7a72; }
+    .phone.dark-phone .nav-item .nav-icon { color: #5a6a7a; }
+    .nav-item .nav-label { font-size: 9px; font-weight: 600; color: #8a7a72; letter-spacing: 0.3px; transition: 0.3s; }
+    .phone.dark-phone .nav-item .nav-label { color: #5a6a7a; }
+    .nav-item.active .nav-icon { color: #e85078; background: rgba(232,80,120,0.08); transform: scale(1.05); }
+    .phone.dark-phone .nav-item.active .nav-icon { color: #FFD54F; background: rgba(255,213,79,0.06); }
+    .nav-item.active .nav-label { color: #e85078; font-weight: 700; }
+    .phone.dark-phone .nav-item.active .nav-label { color: #FFD54F; }
+    .nav-item.active::after { content: ''; position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 24px; height: 3px; border-radius: 4px; background: linear-gradient(90deg, #e85078, #d04068); animation: slideIn 0.3s; }
+    .phone.dark-phone .nav-item.active::after { background: linear-gradient(90deg, #FFD54F, #FFB300); }
+    @keyframes slideIn { from { width: 0; opacity: 0; } to { width: 24px; opacity: 1; } }
+
+    @media (max-width:420px) {
+      .phone { border-radius: 36px; height: 98vh; max-height: 98vh; padding: 16px 14px 0; }
+      .about-logo { width: 96px; height: 96px; }
+      .about-logo-wrapper::before { width: 116px; height: 116px; }
+      .about-title { font-size: 20px; }
+      .about-features { gap: 8px; }
+      .feature-card { padding: 12px 8px; }
+      .bottom-nav { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+      .nav-item { min-width: 40px; padding: 2px 8px; }
+      .nav-item .nav-icon { width: 24px; height: 24px; font-size: 16px; }
+      .nav-item .nav-label { font-size: 8px; }
+      .nav-item.active::after { width: 16px; }
+    }
+    @media (max-height:700px) {
+      .phone { padding: 12px 12px 0; }
+      .top-bar { padding: 2px 0 8px; margin-bottom: 8px; }
+      .about-logo { width: 80px; height: 80px; margin: 10px 0; }
+      .about-logo-wrapper::before { width: 96px; height: 96px; }
+      .about-title { font-size: 18px; }
+      .about-description { padding: 12px 16px; margin: 10px 0; }
+      .about-description p { font-size: 12px; }
+      .about-features { gap: 6px; margin: 4px 0 10px; }
+      .feature-card { padding: 10px 8px; }
+      .feature-card i { font-size: 18px; }
+      .feature-card .label { font-size: 10px; }
+      .about-link { padding: 10px 14px; margin-bottom: 6px; }
+      .about-link .left .text { font-size: 12px; }
+      .bottom-nav { padding: 6px 12px 10px; }
+      .nav-item .nav-icon { width: 22px; height: 22px; font-size: 14px; }
+      .nav-item .nav-label { font-size: 7px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone" id="phoneContainer">
+  <div class="particles-container">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="back" id="backBtn"><i class="fas fa-chevron-left"></i></div>
+    <div class="title"><i class="fas fa-info-circle"></i> About</div>
+  </div>
+
+  <!-- ABOUT CONTENT -->
+  <div class="about-content">
+    <!-- Logo Image -->
+    <div class="about-logo-wrapper">
+      <div class="about-logo">
+        <img src="parichayalogo.png" alt="Parichaya Vedika Logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23f0e8e3%22/%3E%3Ctext x=%2250%22 y=%2250%22 font-size=%2236%22 text-anchor=%22middle%22 dy=%22.35em%22 fill=%22%23e85078%22 font-family=%22Inter,sans-serif%22 font-weight=%22800%22%3EPV%3C/text%3E%3C/svg%3E';" />
+      </div>
+    </div>
+
+    <div class="about-title">
+      PELLIPANDIRI<br /><span class="highlight">Parichaya</span> Vedika
+    </div>
+    <div class="about-version">Version 1.0.0</div>
+
+    <div class="about-description">
+      <p>
+        <strong>Parichaya Vedika</strong> is a premium matrimony platform by Pellipandiri,
+        designed to help you find your perfect life partner through curated online and offline events.
+        Our mission is to create meaningful connections through verified profiles and personalized matchmaking.
+      </p>
+    </div>
+
+    <div class="about-features">
+      <div class="feature-card">
+        <i class="fas fa-users"></i>
+        <div class="label">Verified Profiles</div>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-calendar-check"></i>
+        <div class="label">Online/Offline Events</div>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-shield-alt"></i>
+        <div class="label">Privacy First</div>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-heart"></i>
+        <div class="label">Trusted Matchmaking</div>
+      </div>
+    </div>
+
+    <div class="about-links">
+      <div class="about-link" onclick="showToast('📜 Terms & Conditions')">
+        <div class="left">
+          <i class="fas fa-file-contract"></i>
+          <span class="text">Terms & Conditions</span>
+        </div>
+        <span class="arrow"><i class="fas fa-chevron-right"></i></span>
+      </div>
+
+      <div class="about-link" onclick="showToast('🔒 Privacy Policy')">
+        <div class="left">
+          <i class="fas fa-lock"></i>
+          <span class="text">Privacy Policy</span>
+        </div>
+        <span class="arrow"><i class="fas fa-chevron-right"></i></span>
+      </div>
+
+      <div class="about-link" onclick="showToast('📧 support@parichaya.com')">
+        <div class="left">
+          <i class="fas fa-envelope"></i>
+          <span class="text">Contact Us</span>
+        </div>
+        <span class="arrow"><i class="fas fa-chevron-right"></i></span>
+      </div>
+
+      <div class="about-link" onclick="showToast('⭐ Rate us on Play Store')">
+        <div class="left">
+          <i class="fas fa-star"></i>
+          <span class="text">Rate Us</span>
+        </div>
+        <span class="arrow"><i class="fas fa-chevron-right"></i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <div class="nav-item" data-nav="events"><div class="nav-icon"><i class="fas fa-home"></i></div><span class="nav-label">Home</span></div>
+    <div class="nav-item" data-nav="participants"><div class="nav-icon"><i class="fas fa-users"></i></div><span class="nav-label">Participants</span></div>
+    <div class="nav-item" data-nav="matches"><div class="nav-icon"><i class="fas fa-heart"></i></div><span class="nav-label">Matches</span></div>
+    <div class="nav-item" data-nav="chats"><div class="nav-icon"><i class="fas fa-comment-dots"></i></div><span class="nav-label">Chats</span></div>
+    <div class="nav-item active" data-nav="profile"><div class="nav-icon"><i class="fas fa-user"></i></div><span class="nav-label">Profile</span></div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const phone = document.getElementById('phoneContainer');
+    const body = document.body;
+    let darkMode = localStorage.getItem('darkMode') === 'true';
+    if (darkMode) { body.classList.add('dark-mode'); phone.classList.add('dark-phone'); }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = 'toast';
+      void toast.offsetWidth;
+      toast.classList.add('show');
+      clearTimeout(toast._hideTimeout);
+      toast._hideTimeout = setTimeout(() => { toast.classList.remove('show'); }, 2200);
+    }
+
+    // Back button
+    document.getElementById('backBtn').addEventListener('click', function() {
+      window.location.href = 'profile.html';
+    });
+
+    // Bottom nav
+    function navigateToScreen(screen) {
+      const map = { 'events': 'index.html', 'participants': 'participants.html', 'matches': 'matches.html', 'chats': 'chats.html', 'profile': 'profile.html' };
+      if (screen === 'profile') return;
+      const target = map[screen];
+      if (target) { window.location.href = target; }
+    }
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const nav = this.dataset.nav;
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        this.classList.add('active');
+        if (nav !== 'profile') navigateToScreen(nav);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
